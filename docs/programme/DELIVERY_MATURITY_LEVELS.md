@@ -18,7 +18,7 @@ Per specification §25, define the intended maturity model for Blackline Digital
 - Basic infrastructure documentation (Division 6, Division 7) — Cloudflare and Vercel responsibilities documented (not implemented)
 - Free-first infrastructure documentation (Division 3.4) — all provider limitations and quotas recorded
 - Basic requirements register (Division 1) — requirements with unique identifiers and statuses
-- Basic architecture decision register (Division 22) — decisions documented with approval statuses
+- Basic architecture decision register (Division 1) — decisions documented with approval statuses
 - Operating modes documented and defined (Division 5, §5)
 - Central control plane documented (Division 2)
 - Policy and authorisation model documented (Division 5, §9)
@@ -29,7 +29,7 @@ Per specification §25, define the intended maturity model for Blackline Digital
 - Dev Space architecture mapped (Division 13)
 - Signature intelligence systems connected conceptually (Division 20)
 - Requirements have unique identifiers (Division 1)
-- Architecture decisions and unresolved decisions distinguishable (Division 22)
+- Architecture decisions and unresolved decisions distinguishable (Division 1)
 - Dependencies mapped (Division 1)
 - Phase acceptance governance defined (Division 21)
 - All documents cross-referenced consistently

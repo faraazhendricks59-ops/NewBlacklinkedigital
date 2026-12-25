@@ -14,7 +14,7 @@ Per specification §26, every phase must document all 17 items below. Code writt
 - **Complete technical specifications** for all deliverables in this phase
 - **Requirement coverage** — which requirements (from Master Requirements Register, Division 1) this phase addresses
 - **Technical constraints** — known limitations, constraints, and trade-offs
-- **Technology decisions** — documented with reasoning (from Architecture Decision Register, Division 22)
+- **Technology decisions** — documented with reasoning (from Architecture Decision Register, Architecture Decision Register — governance artefact — Division 1)
 - **Integration requirements** — service and API contracts this phase requires or produces
 
 ### 3. Dependencies

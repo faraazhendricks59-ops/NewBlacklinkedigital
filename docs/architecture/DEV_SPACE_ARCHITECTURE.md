@@ -167,4 +167,4 @@ Document the future engineering environment that must support manual coding, AI 
 - Division 13 (primary purpose — dev spaces)
 - Division 14 (engineering intelligence for environment configuration)
 - Division 15 (software delivery for Git and deployment from dev spaces)
-- Division 22 (verification of dev space changes before promotion)
+- Division 22 (verification & acceptance of dev space changes)

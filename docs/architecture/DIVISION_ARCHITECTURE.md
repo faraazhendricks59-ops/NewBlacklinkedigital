@@ -10,7 +10,7 @@ Each division's purpose, responsibilities, data ownership, services exposed, ser
 
 **Responsibilities:**
 - Maintain the Master Requirements Register (Division 1)
-- Record architecture decisions in the Architecture Decision Register (Division 22)
+- Record architecture decisions in the Architecture Decision Register (Architecture Decision Register — governance artefact — Division 1)
 - Map dependencies across all 22 divisions (Division 1)
 - Define non-functional requirements (Division 3)
 - Establish phase governance and acceptance standards (Division 21)
@@ -236,7 +236,7 @@ Each division's purpose, responsibilities, data ownership, services exposed, ser
 
 **Services exposed:** Deployment status, preview URL generation, build logs, hosting configuration
 
-**Services depended on:** Division 9 (secrets for Vercel credentials), Division 22 (verification and readiness)
+**Services depended on:** Division 9 (secrets for Vercel credentials), Architecture Decision Register — governance artefact — Division 1 (verification and readiness)
 
 **Security boundary:** Vercel production deployment is a critical boundary — unverified deployments must be blocked
 
@@ -290,7 +290,7 @@ Each division's purpose, responsibilities, data ownership, services exposed, ser
 
 **Services exposed:** Secrets lookup (audited), rotation status, access audit records
 
-**Services depended on:** Division 4 (identity for access), Division 5 (security principles), Division 22 (decision register for rotation policies)
+**Services depended on:** Division 4 (identity for access), Division 5 (security principles), Architecture Decision Register — governance artefact — Division 1 (decision register for rotation policies)
 
 **Security boundary:** Secrets compromise is a critical risk — all other security controls depend on credential security
 
@@ -391,7 +391,7 @@ Each division's purpose, responsibilities, data ownership, services exposed, ser
 
 **Services exposed:** Agent workspace creation, code execution, debugging interfaces
 
-**Services depended on:** Division 10 (agent OS), Division 13 (dev spaces), Division 15 (software delivery), Division 22 (verification)
+**Services depended on:** Division 10 (agent OS), Division 13 (dev spaces), Division 15 (software delivery), Architecture Decision Register — governance artefact — Division 1 (verification)
 
 **Security boundary:** Coding agent execution is isolated — cannot access unauthorised resources or systems
 
@@ -434,7 +434,7 @@ Each division's purpose, responsibilities, data ownership, services exposed, ser
 
 **Failure considerations:** Workspace corruption, resource exhaustion, data leakage between concurrent workspaces
 
-**Future integration points:** Division 12 (coding agents), Division 14 (engineering intelligence), Division 15 (software delivery), Division 22 (verification)
+**Future integration points:** Division 12 (coding agents), Division 14 (engineering intelligence), Division 15 (software delivery), Architecture Decision Register — governance artefact — Division 1 (verification)
 
 ---
 
@@ -477,7 +477,7 @@ Each division's purpose, responsibilities, data ownership, services exposed, ser
 
 **Services exposed:** Evaluation queries, proposal generation, approval tracking, decline history, confidence metrics
 
-**Services depended on:** Division 1 (requirements register), Division 2 (control plane), Division 3 (data architecture), Division 5 (security), Division 22 (architecture decisions), Division 1 (requirements)
+**Services depended on:** Division 1 (requirements register), Division 2 (control plane), Division 3 (data architecture), Division 5 (security), Architecture Decision Register — governance artefact — Division 1 (architecture decisions), Division 1 (requirements)
 
 **Security boundary:** Engineering intelligence must not make uncontrolled changes — all proposals require explicit approval
 
@@ -521,7 +521,7 @@ Each division's purpose, responsibilities, data ownership, services exposed, ser
 
 **Services exposed:** Repository status, branch policies, build triggers, release manifests, deployment approval queries
 
-**Services depended on:** Division 8 (API platform for build triggers), Division 9 (secrets for CI/CD), Division 21 (governance for approval workflows), Division 22 (verification)
+**Services depended on:** Division 8 (API platform for build triggers), Division 9 (secrets for CI/CD), Division 21 (governance for approval workflows), Architecture Decision Register — governance artefact — Division 1 (verification)
 
 **Security boundary:** Supply chain compromise prevention — every component must be verified and signed
 
@@ -670,7 +670,7 @@ Each division's purpose, responsibilities, data ownership, services exposed, ser
 
 **Security boundary:** Monitoring data must not expose sensitive information — access controlled, data minimisation
 
-**Future integration points:** Division 14 (engineering intelligence for alert evaluation), Division 21 (governance for incident response), Division 22 (verification of recovery)
+**Future integration points:** Division 14 (engineering intelligence for alert evaluation), Division 21 (governance for incident response), Architecture Decision Register — governance artefact — Division 1 (verification of recovery)
 
 ---
 
@@ -692,7 +692,7 @@ Each division's purpose, responsibilities, data ownership, services exposed, ser
 
 **Services exposed:** Change control submissions, risk queries, governance policy lookup, audit evidence provision
 
-**Services depended on:** Division 1 (requirements for change), Division 2 (control plane for change approval), Division 5 (security for governance data), Division 22 (architecture decisions), Division 1 (requirements traceability), Division 21 (phase acceptance)
+**Services depended on:** Division 1 (requirements for change), Division 2 (control plane for change approval), Division 5 (security for governance data), Architecture Decision Register — governance artefact — Division 1 (architecture decisions), Division 1 (requirements traceability), Division 21 (phase acceptance)
 
 **Security boundary:** Governance data is sensitive — access restricted, all changes auditable
 
@@ -700,7 +700,7 @@ Each division's purpose, responsibilities, data ownership, services exposed, ser
 
 ---
 
-### Division 22: System Integration, Verification and Readiness
+### Architecture Decision Register — governance artefact — Division 1: System Integration, Verification and Readiness
 
 **Purpose:** Verification, testing, integration validation, and readiness assessment for system components and phases.
 

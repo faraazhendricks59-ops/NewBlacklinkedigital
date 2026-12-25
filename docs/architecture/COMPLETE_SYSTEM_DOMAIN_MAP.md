@@ -48,7 +48,7 @@ Each domain is defined by: Purpose, Responsibilities, Data owned, Services expos
 
 **Services exposed:** Policy decision endpoints, service registry queries, configuration retrieval, approval management
 
-**Services depended on:** Division 4 (identity), Division 5 (security principles), Division 9 (secrets), Division 22 (architecture decisions)
+**Services depended on:** Division 4 (identity), Division 5 (security principles), Division 9 (secrets), Division 1 (architecture decisions & governance)
 
 **Security boundary:** Control plane is a high-value target — least privilege, all actions auditable
 
@@ -236,7 +236,7 @@ Each domain is defined by: Purpose, Responsibilities, Data owned, Services expos
 
 **Services exposed:** Secrets lookup (audited), rotation status, access audit records
 
-**Services depended on:** Division 4 (identity for access), Division 5 (security principles), Division 22 (decision register for rotation policies)
+**Services depended on:** Division 4 (identity for access), Division 5 (security principles), Division 1 (governance/rotation policies)
 
 **Security boundary:** Secrets compromise is a critical risk — all other security controls depend on credential security
 
@@ -334,7 +334,7 @@ Each domain is defined by: Purpose, Responsibilities, Data owned, Services expos
 
 **Services exposed:** Agent workspace creation, code execution, debugging interfaces, workspace status
 
-**Services depended on:** Division 10 (agent OS), Division 13 (dev spaces), Division 15 (software delivery for Git), Division 22 (verification)
+**Services depended on:** Division 10 (agent OS), Division 13 (dev spaces), Division 15 (software delivery for Git), Division 22 (verification & acceptance)
 
 **Security boundary:** Coding agent execution is isolated — cannot access unauthorised resources or systems
 
@@ -419,7 +419,7 @@ Each domain is defined by: Purpose, Responsibilities, Data owned, Services expos
 
 **Services exposed:** Evaluation queries, proposal generation, approval tracking, decline history, confidence metrics
 
-**Services depended on:** Division 1 (requirements register), Division 2 (control plane for policy), Division 3 (data architecture), Division 5 (security), Division 22 (architecture decisions), Division 1 (requirements), Division 15 (delivery for implementation)
+**Services depended on:** Division 1 (requirements register), Division 2 (control plane for policy), Division 3 (data architecture), Division 5 (security), Division 1 (architecture decisions & governance), Division 1 (requirements), Division 15 (delivery for implementation)
 
 **Security boundary:** Engineering intelligence must not make uncontrolled changes — all proposals require explicit approval
 
@@ -462,7 +462,7 @@ Each domain is defined by: Purpose, Responsibilities, Data owned, Services expos
 
 **Services exposed:** Repository status, branch policies, build triggers, release manifests, deployment approval queries, rollback status
 
-**Services depended on:** Division 8 (API platform for build triggers), Division 9 (secrets for CI/CD), Division 15 (delivery for CI/CD pipeline), Division 21 (governance for approval workflows), Division 22 (verification)
+**Services depended on:** Division 8 (API platform for build triggers), Division 9 (secrets for CI/CD), Division 15 (delivery for CI/CD pipeline), Division 21 (governance for approval workflows), Division 22 (verification & acceptance)
 
 **Security boundary:** Supply chain compromise prevention — every component must be verified and signed
 
@@ -627,7 +627,7 @@ Each domain is defined by: Purpose, Responsibilities, Data owned, Services expos
 
 **Services exposed:** Change control submissions, risk queries, governance policy lookup, audit evidence provision, phase acceptance status
 
-**Services depended on:** Division 1 (requirements for change governance), Division 2 (control plane for change approval), Division 5 (security for governance data), Division 22 (architecture decisions for change impact), Division 1 (requirements traceability for compliance), Division 21 (phase acceptance)
+**Services depended on:** Division 1 (requirements for change governance), Division 2 (control plane for change approval), Division 5 (security for governance data), Division 1 (architecture decisions for conformance), Division 1 (requirements traceability for compliance), Division 21 (phase acceptance)
 
 **Security boundary:** Governance data is sensitive — access restricted, all changes auditable, compliance evidence must be verifiable
 

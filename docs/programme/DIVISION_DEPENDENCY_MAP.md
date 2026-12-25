@@ -91,7 +91,7 @@ Requirements and architecture
 - **Role:** Isolated development environments; concurrent change isolation critical
 
 #### Division 14: Engineering Intelligence and Automatic Helper
-- **Dependencies:** Division 1 (requirements for evaluation), Division 2 (control plane for policy), Division 3 (data architecture for evaluation), Division 5 (security for evaluation), Division 22 (architecture decisions for conformance), Division 25 (requirements for traceability)
+- **Dependencies:** Division 1 (requirements for evaluation), Division 2 (control plane for policy), Division 3 (data architecture for evaluation), Division 5 (security for evaluation), Division 1 (architecture decisions for conformance), Division 25 (requirements for traceability)
 - **Dependents:** Division 15 (delivery for implementation decisions), Division 17 (client delivery readiness), Division 19 (knowledge intelligence input), Division 21 (governance for acceptance decisions)
 - **Role:** Always-on engineering helper; evaluates requirements, architecture, code, security, dependencies
 

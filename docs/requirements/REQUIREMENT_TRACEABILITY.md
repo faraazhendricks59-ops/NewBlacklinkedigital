@@ -5,7 +5,7 @@
 ### Downward Traceability (Requirements → Design/Implementation)
 - **Purpose:** Trace each requirement to its implementation (code, configuration, infrastructure)
 - **Mechanism:** Each requirement identifier referenced in:
-  - Architecture decisions (Division 22 Architecture Decision Register)
+  - Architecture decisions (Architecture Decision Register — governance artefact — Division 1 Architecture Decision Register)
   - Design documents
   - Implementation tasks (Agent OS task requirements, Division 10)
   - Code comments and documentation
@@ -32,7 +32,7 @@
 
 ### Requirement ↔ Architecture Decision Traceability
 - **Purpose:** Trace requirements to architecture decisions that address them
-- **Mechanism:** Each architecture decision (Division 22 Decision Register) documents:
+- **Mechanism:** Each architecture decision (Architecture Decision Register — governance artefact — Division 1 Decision Register) documents:
   - Which requirements the decision addresses
   - How the decision satisfies the requirement
   - Any requirements the decision may impact (positive or negative)

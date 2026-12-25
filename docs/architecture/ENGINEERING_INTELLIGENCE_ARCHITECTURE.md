@@ -15,7 +15,7 @@ The engineering helper is an always-on system that evaluates requirements, archi
 - **Dependencies:** Identify requirement dependencies and blocking issues
 
 #### 2. Architecture Evaluation
-- **Input:** Architecture decisions from the architecture decision register (Division 22)
+- **Input:** Architecture decisions from the architecture decision register (Division 1)
 - **Output:** Risk assessment, consequence analysis, alternative options
 - **Conformance check:** Verify proposed change aligns with approved architecture
 - **Innovation assessment:** Evaluate if change introduces valid innovation or deviation
@@ -120,7 +120,7 @@ Every engineering intelligence proposal must contain:
 - **Division 2 (control plane):** For policy and approval governance
 - **Division 3 (data architecture):** For data-dependent evaluations
 - **Division 5 (security):** For security-related evaluations
-- **Division 22 (architecture decisions):** For architecture conformance checks
+- **Division 1 (architecture decisions & governance):** For architecture conformance checks
 - **Division 15 (software delivery):** For release readiness and deployment evaluation
 - **Division 1 (requirements):** For requirements traceability and provenance
 
