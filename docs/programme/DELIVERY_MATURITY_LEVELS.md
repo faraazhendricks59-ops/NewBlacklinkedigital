@@ -30,8 +30,8 @@ Per specification §25, define the intended maturity model for Blackline Digital
 - Signature intelligence systems connected conceptually (Division 20)
 - Requirements have unique identifiers (Division 25)
 - Architecture decisions and unresolved decisions distinguishable (Division 22)
-- Dependencies mapped (Division 23)
-- Phase acceptance governance defined (Division 26)
+- Dependencies mapped (Division 1)
+- Phase acceptance governance defined (Division 21)
 - All documents cross-referenced consistently
 - No unsupported implementation claims (specification §3.5)
 - Repository contains no secrets or credentials (verified — empty repo)

@@ -107,5 +107,5 @@ In Phase 001, establish:
 If traceability cannot be established for a requirement:
 - Document the gap in the requirements register
 - Flag the requirement as "Partial" traceability status
-- Include gap in open decisions register (Division 27)
+- Include gap in open decisions register (Division 21)
 - Plan traceability establishment in future phase

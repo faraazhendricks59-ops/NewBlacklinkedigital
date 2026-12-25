@@ -11,10 +11,10 @@ Each division's purpose, responsibilities, data ownership, services exposed, ser
 **Responsibilities:**
 - Maintain the Master Requirements Register (Division 25)
 - Record architecture decisions in the Architecture Decision Register (Division 22)
-- Map dependencies across all 22 divisions (Division 23)
-- Define non-functional requirements (Division 24)
-- Establish phase governance and acceptance standards (Division 26)
-- Manage phase planning and delivery maturity levels (Division 27)
+- Map dependencies across all 22 divisions (Division 1)
+- Define non-functional requirements (Division 3)
+- Establish phase governance and acceptance standards (Division 21)
+- Manage phase planning and delivery maturity levels (Division 21)
 
 **Data ownership:** Requirements register, architecture decisions, dependency maps, non-functional requirements, phase planning documents
 
@@ -692,7 +692,7 @@ Each division's purpose, responsibilities, data ownership, services exposed, ser
 
 **Services exposed:** Change control submissions, risk queries, governance policy lookup, audit evidence provision
 
-**Services depended on:** Division 1 (requirements for change), Division 2 (control plane for change approval), Division 5 (security for governance data), Division 22 (architecture decisions), Division 25 (requirements traceability), Division 26 (phase acceptance)
+**Services depended on:** Division 1 (requirements for change), Division 2 (control plane for change approval), Division 5 (security for governance data), Division 22 (architecture decisions), Division 25 (requirements traceability), Division 21 (phase acceptance)
 
 **Security boundary:** Governance data is sensitive — access restricted, all changes auditable
 

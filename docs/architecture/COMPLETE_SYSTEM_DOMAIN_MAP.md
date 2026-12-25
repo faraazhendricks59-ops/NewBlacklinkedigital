@@ -627,7 +627,7 @@ Each domain is defined by: Purpose, Responsibilities, Data owned, Services expos
 
 **Services exposed:** Change control submissions, risk queries, governance policy lookup, audit evidence provision, phase acceptance status
 
-**Services depended on:** Division 1 (requirements for change governance), Division 2 (control plane for change approval), Division 5 (security for governance data), Division 22 (architecture decisions for change impact), Division 25 (requirements traceability for compliance), Division 26 (phase acceptance)
+**Services depended on:** Division 1 (requirements for change governance), Division 2 (control plane for change approval), Division 5 (security for governance data), Division 22 (architecture decisions for change impact), Division 25 (requirements traceability for compliance), Division 21 (phase acceptance)
 
 **Security boundary:** Governance data is sensitive — access restricted, all changes auditable, compliance evidence must be verifiable
 

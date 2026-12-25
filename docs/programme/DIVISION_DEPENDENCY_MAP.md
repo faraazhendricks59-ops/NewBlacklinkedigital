@@ -126,7 +126,7 @@ Requirements and architecture
 - **Role:** Monitoring, reliability engineering, backup, disaster recovery, continuity planning
 
 #### Division 21: Governance, Risk and Controlled Evolution
-- **Dependencies:** Division 1 (requirements for change governance), Division 2 (control plane for change approval), Division 5 (security for governance data), Division 22 (architecture decisions for change impact), Division 25 (requirements traceability for compliance), Division 26 (phase acceptance standards)
+- **Dependencies:** Division 1 (requirements for change governance), Division 2 (control plane for change approval), Division 5 (security for governance data), Division 22 (architecture decisions for change impact), Division 25 (requirements traceability for compliance), Division 21 (phase acceptance standards)
 - **Dependents:** All divisions — governance applies across entire system (cross-cutting concern)
 - **Role:** Engineering governance, change control, risk management, compliance mapping
 
