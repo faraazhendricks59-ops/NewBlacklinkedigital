@@ -91,7 +91,7 @@ Requirements and architecture
 - **Role:** Isolated development environments; concurrent change isolation critical
 
 #### Division 14: Engineering Intelligence and Automatic Helper
-- **Dependencies:** Division 1 (requirements for evaluation), Division 2 (control plane for policy), Division 3 (data architecture for evaluation), Division 5 (security for evaluation), Division 1 (architecture decisions for conformance), Division 25 (requirements for traceability)
+- **Dependencies:** Division 1 (requirements for evaluation), Division 2 (control plane for policy), Division 3 (data architecture for evaluation), Division 5 (security for evaluation), Division 1 (architecture decisions for conformance), Division 1 (requirements for traceability)
 - **Dependents:** Division 15 (delivery for implementation decisions), Division 17 (client delivery readiness), Division 19 (knowledge intelligence input), Division 21 (governance for acceptance decisions)
 - **Role:** Always-on engineering helper; evaluates requirements, architecture, code, security, dependencies
 
@@ -126,12 +126,12 @@ Requirements and architecture
 - **Role:** Monitoring, reliability engineering, backup, disaster recovery, continuity planning
 
 #### Division 21: Governance, Risk and Controlled Evolution
-- **Dependencies:** Division 1 (requirements for change governance), Division 2 (control plane for change approval), Division 5 (security for governance data), Division 22 (architecture decisions for change impact), Division 25 (requirements traceability for compliance), Division 21 (phase acceptance standards)
+- **Dependencies:** Division 1 (requirements for change governance), Division 2 (control plane for change approval), Division 5 (security for governance data), Division 22 (architecture decisions for change impact), Division 1 (requirements traceability for compliance), Division 21 (phase acceptance standards)
 - **Dependents:** All divisions — governance applies across entire system (cross-cutting concern)
 - **Role:** Engineering governance, change control, risk management, compliance mapping
 
 #### Division 22: System Integration, Verification and Readiness
-- **Dependencies:** Division 1 (requirements for test criteria), Division 3 (data model for test data), Division 5 (security for test execution), Division 15 (delivery for test infrastructure), Division 21 (governance for acceptance standards), Division 25 (requirements traceability)
+- **Dependencies:** Division 1 (requirements for test criteria), Division 3 (data model for test data), Division 5 (security for test execution), Division 15 (delivery for test infrastructure), Division 21 (governance for acceptance standards), Division 1 (requirements traceability)
 - **Dependents:** Division 13 (dev spaces for testing), Division 15 (delivery for CI/CD testing), Division 20 (observability for test metrics), Division 21 (governance for acceptance)
 - **Role:** Verification, testing, integration validation, readiness assessment
 
