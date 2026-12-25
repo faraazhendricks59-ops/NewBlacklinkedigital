@@ -1,0 +1,82 @@
+validation:
+  runAt: "2026-12-25T23:40:30.152Z"
+  passed: true
+  errorCount: 0
+  warningCount: 0
+  checks:
+    - id: V-001
+      name: "Exactly 200 roadmap entries"
+      passed: true
+      details: "Found 200 phase entries (expected 200)"
+    - id: V-002
+      name: "Unique phase identifiers"
+      passed: true
+      details: "Found 200 unique phases out of 200 entries"
+    - id: V-003
+      name: "No missing phase numbers"
+      passed: true
+      details: "All phases 001-200 present"
+    - id: V-004
+      name: "Unique requirement identifiers"
+      passed: true
+      details: "Found 210 defined requirement IDs, 210 unique"
+    - id: V-005
+      name: "Valid division references (no divisions 23-27)"
+      passed: true
+      details: "All division references valid (01-22)"
+    - id: V-005
+      name: "Valid division references (no divisions 23-27)"
+      passed: true
+      details: "All division references valid (01-22)"
+    - id: V-006
+      name: "Valid dependency references"
+      passed: true
+      details: "All 39 dependency references valid (01-22)"
+    - id: V-007
+      name: "No circular phase dependencies"
+      passed: true
+      details: "No circular phase dependencies detected"
+    - id: V-008
+      name: "No circular requirement dependencies"
+      passed: true
+      details: "No circular requirement dependencies detected"
+    - id: V-009
+      name: "Every phase has an objective"
+      passed: true
+      details: "0 phase(s) missing objective"
+    - id: V-010
+      name: "Every phase has acceptance criteria"
+      passed: true
+      details: "0 phase(s) missing acceptance criteria"
+    - id: V-011
+      name: "Every requirement has a verification method"
+      passed: true
+      details: "0 of 210 requirement rows lack a verification method"
+    - id: V-012
+      name: "Every architecture component has an owner (all 22 divisions defined)"
+      passed: true
+      details: "All 22 divisions defined with owners"
+    - id: V-013
+      name: "Every signature intelligence system has a defined architectural entry"
+      passed: true
+      details: "0 of 21 signature systems missing planned phase"
+    - id: V-014
+      name: "No frontend phase in backend roadmap"
+      passed: true
+      details: "No frontend implementation phases detected"
+    - id: V-015
+      name: "No phase falsely marked implemented/verified"
+      passed: true
+      details: "No phase falsely marked implemented or verified"
+    - id: V-016
+      name: "Requirements have valid phases (001-200)"
+      passed: true
+      details: "All requirement phase references valid"
+    - id: V-017
+      name: "ADRs have valid statuses"
+      passed: true
+      details: "All 13 ADR statuses valid"
+    - id: V-018
+      name: "Traceability links reference valid artefacts"
+      passed: true
+      details: "0 traceability link source references found"

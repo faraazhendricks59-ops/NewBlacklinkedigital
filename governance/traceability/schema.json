@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Blackline Traceability Links",
+  "description": "Machine-readable traceability records for Blackline Digital governance artefacts.",
+  "type": "object",
+  "properties": {
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["linkId", "sourceType", "sourceId", "relationship", "targetType", "targetId", "phase", "evidence", "status"],
+        "properties": {
+          "linkId": { "type": "string", "pattern": "^TL-\\d{4}$" },
+          "sourceType": {
+            "type": "string",
+            "enum": ["Requirement", "Phase", "Service", "DatabaseEntity", "APIContract", "SecurityControl", "CodeModule", "Test", "Evidence", "BusinessObjective"]
+          },
+          "sourceId": { "type": "string" },
+          "relationship": {
+            "type": "string",
+            "enum": ["satisfies", "implements", "realises", "protects", "exposes", "validates", "verifies", "dependsOn"]
+          },
+          "targetType": {
+            "type": "string",
+            "enum": ["Requirement", "Phase", "Service", "DatabaseEntity", "APIContract", "SecurityControl", "CodeModule", "Test", "Evidence", "BusinessObjective"]
+          },
+          "targetId": { "type": "string" },
+          "phase": { "type": "integer", "minimum": 1, "maximum": 200 },
+          "evidence": { "type": "string" },
+          "status": { "type": "string", "enum": ["Proposed", "Approved", "Verified", "Obsolete"] }
+        }
+      }
+    }
+  },
+  "required": ["links"]
+}
