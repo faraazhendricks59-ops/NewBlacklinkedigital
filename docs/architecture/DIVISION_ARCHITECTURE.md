@@ -9,7 +9,7 @@ Each division's purpose, responsibilities, data ownership, services exposed, ser
 **Purpose:** Establish and maintain architectural standards, requirements registers, and governance policies for the entire Blackline Digital operating system.
 
 **Responsibilities:**
-- Maintain the Master Requirements Register (Division 25)
+- Maintain the Master Requirements Register (Division 1)
 - Record architecture decisions in the Architecture Decision Register (Division 22)
 - Map dependencies across all 22 divisions (Division 1)
 - Define non-functional requirements (Division 3)
@@ -86,13 +86,13 @@ Each division's purpose, responsibilities, data ownership, services exposed, ser
 
 **Services exposed:** Data model queries, classification lookups, ownership queries, lineage queries
 
-**Services depended on:** Division 4 (Identity), Division 5 (Security), Division 9 (Secrets), Division 25 (Requirements)
+**Services depended on:** Division 4 (Identity), Division 5 (Security), Division 9 (Secrets), Division 1 (Requirements)
 
 **Security boundary:** Data classification and ownership are critical security boundaries — access controlled by clearance and role
 
 **Failure considerations:** Misclassified data could lead to unauthorised access; lost lineage undermines audit capability
 
-**Future integration points:** Division 9 (for encryption and credential management), Division 25 (for data-related requirements)
+**Future integration points:** Division 9 (for encryption and credential management), Division 1 (for data-related requirements)
 
 ---
 
@@ -477,7 +477,7 @@ Each division's purpose, responsibilities, data ownership, services exposed, ser
 
 **Services exposed:** Evaluation queries, proposal generation, approval tracking, decline history, confidence metrics
 
-**Services depended on:** Division 1 (requirements register), Division 2 (control plane), Division 3 (data architecture), Division 5 (security), Division 22 (architecture decisions), Division 25 (requirements)
+**Services depended on:** Division 1 (requirements register), Division 2 (control plane), Division 3 (data architecture), Division 5 (security), Division 22 (architecture decisions), Division 1 (requirements)
 
 **Security boundary:** Engineering intelligence must not make uncontrolled changes — all proposals require explicit approval
 
@@ -692,7 +692,7 @@ Each division's purpose, responsibilities, data ownership, services exposed, ser
 
 **Services exposed:** Change control submissions, risk queries, governance policy lookup, audit evidence provision
 
-**Services depended on:** Division 1 (requirements for change), Division 2 (control plane for change approval), Division 5 (security for governance data), Division 22 (architecture decisions), Division 25 (requirements traceability), Division 21 (phase acceptance)
+**Services depended on:** Division 1 (requirements for change), Division 2 (control plane for change approval), Division 5 (security for governance data), Division 22 (architecture decisions), Division 1 (requirements traceability), Division 21 (phase acceptance)
 
 **Security boundary:** Governance data is sensitive — access restricted, all changes auditable
 
@@ -718,7 +718,7 @@ Each division's purpose, responsibilities, data ownership, services exposed, ser
 
 **Services exposed:** Readiness queries, test execution, verification status, acceptance criteria lookup, validation reports
 
-**Services depended on:** Division 1 (requirements for test criteria), Division 3 (data model for test data), Division 5 (security for test execution), Division 15 (delivery for test infrastructure), Division 21 (governance for acceptance standards), Division 25 (requirements traceability)
+**Services depended on:** Division 1 (requirements for test criteria), Division 3 (data model for test data), Division 5 (security for test execution), Division 15 (delivery for test infrastructure), Division 21 (governance for acceptance standards), Division 1 (requirements traceability)
 
 **Security boundary:** Test execution must not compromise production data — isolated test environments required
 

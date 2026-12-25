@@ -43,7 +43,6 @@ Every requirement must include:
 ### Requirements by Domain
 
 #### Division 1: System Requirements, Architecture and Design Governance
-- BL-CORE-0001: Master system charter establishment and maintenance
 - BL-CORE-0002: 22-division architecture maintenance and evolution
 - BL-CORE-0003: Architecture decision register management
 - BL-CORE-0004: Phase governance and acceptance standards
@@ -57,7 +56,6 @@ Every requirement must include:
 - BL-CORE-0010: Agent registration governance
 
 #### Division 3: Database and Data Architecture
-- BL-DATA-0001: Data classification schema definition and enforcement
 - BL-DATA-0002: Data ownership mapping and maintenance
 - BL-DATA-0003: Roles and permissions data model
 - BL-DATA-0004: Department and team structure maintenance
@@ -71,7 +69,6 @@ Every requirement must include:
 - BL-ID-0005: Workforce status tracking (authorised, available, active, suspended, departed)
 
 #### Division 5: Security, Privacy and Trust Architecture
-- BL-SEC-0001: Threat model coverage of all 27 threat categories
 - BL-SEC-0002: Security principle enforcement (least privilege, deny by default, etc.)
 - BL-SEC-0003: Incident response framework requirements
 - BL-SEC-0004: Recovery verification procedures
@@ -106,7 +103,6 @@ Every requirement must include:
 - BL-SEC-CRED-0005: Secrets access logging and auditing
 
 #### Division 10: Agent OS and Workforce-Aware Orchestration
-- BL-AGENT-0001: Agent identity declaration and management
 - BL-AGENT-0002: Agent planning and reasoning governance
 - BL-AGENT-0003: Agent memory management with privacy boundaries
 - BL-AGENT-0004: Agent skill declaration and matching
@@ -151,7 +147,7 @@ Every requirement must include:
 - BL-INTEL-0003: Code analysis with quality metrics
 - BL-INTEL-0004: Security scanning and vulnerability identification
 - BL-INTEL-0005: Dependency analysis and vulnerability detection
-- BL-INTEL-0005: Performance analysis and optimisation recommendations
+- BL-INTEL-0011: Performance analysis and optimisation recommendations
 - BL-INTEL-0007: Quality assessment and improvement suggestions
 - BL-INTEL-0008: Release readiness assessment
 - BL-INTEL-0009: Proposal generation with evidence, risks, confidence
@@ -191,7 +187,6 @@ Every requirement must include:
 - BL-CLIENT-0005: Client onboarding with identity verification
 
 #### Division 18: Commercial, Financial and Marketplace Systems
-- BL-BIZ-0001: Enquiry and lead management
 - BL-BIZ-0002: CRM functionality with internal separation
 - BL-BIZ-0003: Customer and project records
 - BL-BIZ-0004: Services and products catalogues
@@ -205,7 +200,6 @@ Every requirement must include:
 - BL-BIZ-0012: Accounting ledger (professional verification required)
 - BL-BIZ-0013: Reconciliation procedures
 - BL-BIZ-0014: Cash-flow intelligence and analysis
-- BL-BIZ-0014: Financial reporting (professional verification required)
 - BL-BIZ-0015: Refund and dispute records
 - BL-BIZ-0016: Renewal management
 

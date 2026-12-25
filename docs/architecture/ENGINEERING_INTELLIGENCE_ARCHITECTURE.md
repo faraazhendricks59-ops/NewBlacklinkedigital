@@ -8,7 +8,7 @@ The engineering helper is an always-on system that evaluates requirements, archi
 ### Evaluation Domains
 
 #### 1. Requirements Evaluation
-- **Input:** Requirements from the master requirements register (Division 25)
+- **Input:** Requirements from the master requirements register (Division 1)
 - **Output:** Evaluation report with affected components, risks, confidence, and proposed changes
 - **Evidence reference:** Specific requirement identifier (e.g., "BL-CORE-0001")
 - **Acceptance criteria validation:** Check if existing criteria are sufficient or need refinement
@@ -122,7 +122,7 @@ Every engineering intelligence proposal must contain:
 - **Division 5 (security):** For security-related evaluations
 - **Division 22 (architecture decisions):** For architecture conformance checks
 - **Division 15 (software delivery):** For release readiness and deployment evaluation
-- **Division 25 (requirements):** For requirements traceability and provenance
+- **Division 1 (requirements):** For requirements traceability and provenance
 
 ### Security Boundary
 

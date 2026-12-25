@@ -162,7 +162,7 @@ Each domain is defined by: Purpose, Responsibilities, Data owned, Services expos
 
 **Security boundary:** Data classification and ownership are critical security boundaries — access controlled by clearance and role
 
-**Future integration points:** Division 9 (encryption and credential management), Division 25 (data-related requirements), Division 19 (knowledge data)
+**Future integration points:** Division 9 (encryption and credential management), Division 1 (data-related requirements), Division 19 (knowledge data)
 
 ---
 
@@ -419,7 +419,7 @@ Each domain is defined by: Purpose, Responsibilities, Data owned, Services expos
 
 **Services exposed:** Evaluation queries, proposal generation, approval tracking, decline history, confidence metrics
 
-**Services depended on:** Division 1 (requirements register), Division 2 (control plane for policy), Division 3 (data architecture), Division 5 (security), Division 22 (architecture decisions), Division 25 (requirements), Division 15 (delivery for implementation)
+**Services depended on:** Division 1 (requirements register), Division 2 (control plane for policy), Division 3 (data architecture), Division 5 (security), Division 22 (architecture decisions), Division 1 (requirements), Division 15 (delivery for implementation)
 
 **Security boundary:** Engineering intelligence must not make uncontrolled changes — all proposals require explicit approval
 
@@ -627,7 +627,7 @@ Each domain is defined by: Purpose, Responsibilities, Data owned, Services expos
 
 **Services exposed:** Change control submissions, risk queries, governance policy lookup, audit evidence provision, phase acceptance status
 
-**Services depended on:** Division 1 (requirements for change governance), Division 2 (control plane for change approval), Division 5 (security for governance data), Division 22 (architecture decisions for change impact), Division 25 (requirements traceability for compliance), Division 21 (phase acceptance)
+**Services depended on:** Division 1 (requirements for change governance), Division 2 (control plane for change approval), Division 5 (security for governance data), Division 22 (architecture decisions for change impact), Division 1 (requirements traceability for compliance), Division 21 (phase acceptance)
 
 **Security boundary:** Governance data is sensitive — access restricted, all changes auditable, compliance evidence must be verifiable
 
@@ -652,7 +652,7 @@ Each domain is defined by: Purpose, Responsibilities, Data owned, Services expos
 
 **Services exposed:** Readiness queries, test execution, verification status, acceptance criteria lookup, validation reports
 
-**Services depended on:** Division 1 (requirements for test criteria), Division 3 (data model for test data), Division 5 (security for test execution), Division 15 (delivery for test infrastructure), Division 21 (governance for acceptance standards), Division 25 (requirements traceability)
+**Services depended on:** Division 1 (requirements for test criteria), Division 3 (data model for test data), Division 5 (security for test execution), Division 15 (delivery for test infrastructure), Division 21 (governance for acceptance standards), Division 1 (requirements traceability)
 
 **Security boundary:** Test execution must not compromise production data — isolated test environments required, test data must be masked or synthetic
 
