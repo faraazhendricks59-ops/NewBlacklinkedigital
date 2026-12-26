@@ -1,0 +1,24 @@
+-- Blackline Digital Migration 0003
+-- Description: Security schema (logical design only)
+-- Division: 05 — Security, Privacy and Trust Architecture
+-- Phase: 005
+-- Status: DESIGN ONLY — not executed against any provider
+--
+-- UDR-001 (database provider selection) is unresolved. This migration is a
+-- logical design artifact that must be adapted and validated against the
+-- selected provider before execution. It is NOT executed in Phase 005.
+
+-- Up migration:
+--   Creates security tables: security_policy_decisions, threat_register,
+--   security_audit_events, security_exceptions.
+--
+-- Down migration:
+--   Drops security tables in reverse dependency order (where supported by
+--   provider). Data loss risk: audit events and threat records would be lost.
+
+-- Migration metadata:
+--   author: Division 05 — Security, Privacy and Trust Architecture
+--   reviewed_by: Division 01 — Architecture Governance (pending)
+--   compatibility_window: none (new schema, additive to Phases 003-004)
+--   data_backfill: none (initial security schema)
+--   depends_on: Migration 0002 (identity schema)

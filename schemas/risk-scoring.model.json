@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Blackline Risk Scoring Model",
+  "description": "Schema for a risk score in Blackline Digital's threat modelling system.",
+  "type": "object",
+  "required": [
+    "threat_id", "likelihood", "impact", "exploitability", "exposure", "overall_risk"
+  ],
+  "properties": {
+    "threat_id": {
+      "type": "string",
+      "pattern": "^SEC-THREAT-\\d{4}$",
+      "description": "Unique threat identifier"
+    },
+    "likelihood": {
+      "type": "string",
+      "enum": ["Low", "Medium", "High", "Critical"],
+      "description": "Likelihood of the threat"
+    },
+    "impact": {
+      "type": "string",
+      "enum": ["Low", "Medium", "High", "Critical"],
+      "description": "Impact of the threat"
+    },
+    "exploitability": {
+      "type": "string",
+      "enum": ["Low", "Medium", "High", "Critical"],
+      "description": "Exploitability of the threat"
+    },
+    "exposure": {
+      "type": "string",
+      "enum": ["Low", "Medium", "High", "Critical"],
+      "description": "Exposure of the threat"
+    },
+    "overall_risk": {
+      "type": "string",
+      "enum": ["Low", "Medium", "High", "Critical"],
+      "description": "Overall risk score"
+    },
+    "assessed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the risk was assessed"
+    },
+    "assessed_by": {
+      "type": "string",
+      "description": "Who assessed the risk"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Assessment notes"
+    }
+  },
+  "additionalProperties": false
+}
