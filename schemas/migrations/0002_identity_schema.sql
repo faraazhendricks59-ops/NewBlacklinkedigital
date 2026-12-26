@@ -1,0 +1,25 @@
+-- Blackline Digital Migration 0002
+-- Description: Identity schema (logical design only)
+-- Division: 04 — Identity, Workforce and Access Management
+-- Phase: 004
+-- Status: DESIGN ONLY — not executed against any provider
+--
+-- UDR-001 (database provider selection) is unresolved. This migration is a
+-- logical design artifact that must be adapted and validated against the
+-- selected provider before execution. It is NOT executed in Phase 004.
+
+-- Up migration:
+--   Creates identity tables: identities, authentication_methods, sessions,
+--   roles, permissions, role_permissions, role_assignments, invitations,
+--   mfa_enrolments, recovery_codes, delegations.
+--
+-- Down migration:
+--   Drops identity tables in reverse dependency order (where supported by
+--   provider). Data loss risk: historical identity records would be lost.
+
+-- Migration metadata:
+--   author: Division 04 — Identity, Workforce and Access Management
+--   reviewed_by: Division 01 — Architecture Governance (pending)
+--   compatibility_window: none (new schema, additive to Phase 003)
+--   data_backfill: none (initial identity schema)
+--   depends_on: Migration 0001 (canonical schema)
