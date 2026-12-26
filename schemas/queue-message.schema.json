@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Blackline Cloudflare Queue Message",
+  "description": "Schema for a Cloudflare Queue message in Blackline Digital's Division 06 infrastructure.",
+  "type": "object",
+  "required": [
+    "message_id", "message_type", "producer_identity", "consumer_identity",
+    "message_version", "timestamp", "payload"
+  ],
+  "properties": {
+    "message_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique message identifier"
+    },
+    "message_type": {
+      "type": "string",
+      "description": "Type of message"
+    },
+    "producer_identity": {
+      "type": "string",
+      "description": "Producer identity"
+    },
+    "consumer_identity": {
+      "type": "string",
+      "description": "Consumer identity"
+    },
+    "message_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+",
+      "description": "Message version (semver)"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Message timestamp"
+    },
+    "payload": {
+      "type": "object",
+      "description": "Message payload"
+    },
+    "correlation_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Related correlation identifier"
+    },
+    "causation_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The event that caused this message"
+    },
+    "retry_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of delivery attempts"
+    },
+    "dead_letter": {
+      "type": "boolean",
+      "description": "Whether moved to dead-letter queue"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Idempotency key for duplicate detection"
+    }
+  },
+  "additionalProperties": false
+}
