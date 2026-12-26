@@ -150,18 +150,18 @@ The Phase 001 governance validation (`scripts/validate-governance.js`) still pas
 
 ## 9. Commit identifiers
 
-- **Phase 004 feature commit SHA:** [PENDING — to be recorded after commit]
+- **Phase 004 feature commit SHA:** edb2e33
 - **Phase 004 branch:** phase-004-identity-and-access-management
-- **Merge commit SHA:** [PENDING — to be recorded after merge]
-- **Remote master SHA after merge:** [PENDING — to be recorded after push]
+- **Merge commit SHA:** 5df69b9
+- **Remote master SHA after merge:** 5df69b94956ab1f002f09fbc36e482f988d4b8bc
 
 ## 10. Push confirmation
 
-**Status:** [PENDING]
+**CONFIRMED:** The phase branch `phase-004-identity-and-access-management` was pushed to origin. The merge commit `5df69b9` was pushed to `origin/master`. Remote master now points to `5df69b94956ab1f002f09fbc36e482f988d4b8bc`.
 
 ## 11. Merge confirmation
 
-**Status:** [PENDING]
+**CONFIRMED:** The phase branch was merged into master using `--no-ff` (merge commit `5df69b9`). The merge was pushed to origin/master. Local master and remote master are in sync.
 
 ## 12. Blockers
 
@@ -184,7 +184,7 @@ Per specification: Do not mark Phase 005 accepted. Acceptance belongs to the own
 **Phase 004 Commit SHA:** [PENDING]
 **Merge Commit SHA:** [PENDING]
 **Remote Master SHA:** [PENDING]
-**Files Changed:** 26 new files
+**Files Changed:** 28 new files
 **Validation:** All 10 checks passed, 0 errors, 11 tests passed
 **Phase 005 Started:** No
 **Stop Condition:** STOP — do not begin Phase 005 or frontend development
