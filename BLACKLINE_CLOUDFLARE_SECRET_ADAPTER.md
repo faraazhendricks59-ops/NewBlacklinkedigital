@@ -11,9 +11,9 @@ Adapter definition only; no adapter is claimed as implemented unless separately 
 | Element | Description |
 |---------|-------------|
 | Worker environment secrets | Worker environment secrets |
-| API tokens | Scoped API tokens |
+| Scoped API tokens | Scoped API tokens |
 | Deployment credentials | Deployment credentials |
-| Account-level access | Account-level access boundaries |
+| Account-level access boundaries | Account-level access boundaries |
 | Environment-specific secret references | Environment-specific secret references |
 | Credential rotation | Credential rotation |
 | Revocation | Revocation |
@@ -26,14 +26,14 @@ Adapter definition only; no adapter is claimed as implemented unless separately 
 | No raw Cloudflare tokens in repository | Raw Cloudflare tokens are not stored in the repository |
 | No credential requests | Credentials are not requested |
 | No credential printing | Credentials are not printed |
-| No live configuration changes | Live Cloudflare account settings are not changed |
-- No new provider tokens are created |
+| No live Cloudflare configuration changes | Live Cloudflare account settings are not changed |
+| No new provider tokens created | New provider tokens are not created |
 
 ## 4. What is NOT done in this phase
 
 - No Cloudflare secret adapter is deployed
 - No Cloudflare credentials are stored
-- No Cloudflare account settings are changed
+- No live Cloudflare account settings are changed
 
 ---
 *Cloudflare Secret Adapter Contract established for Phase 008*

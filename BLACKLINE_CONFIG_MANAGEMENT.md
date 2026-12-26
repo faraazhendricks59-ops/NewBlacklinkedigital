@@ -9,7 +9,7 @@ Architecture definition only; no configuration management system is claimed as i
 ## 2. Configuration categories
 
 | Category | Description |
-|-----------|-------------|
+|--------|-------------|
 | Non-sensitive configuration | Configuration values that are not sensitive |
 | Secret references | References to secrets (not plaintext secret values) |
 | Environment-specific configuration | Configuration specific to an environment |
@@ -30,10 +30,10 @@ Architecture definition only; no configuration management system is claimed as i
 | Environment | Environment |
 | Owner | Owner |
 | Classification | Security classification |
-| Default value | Default value (where safe) |
+| Default value | Default value where safe |
 | Validation rules | Validation rules |
 | Required status | Required status |
-| Version | Configuration version |
+| Version | Version |
 | Dependency | Dependencies |
 | Change authority | Change authority |
 
@@ -42,7 +42,7 @@ Architecture definition only; no configuration management system is claimed as i
 | Rule | Description |
 |------|-------------|
 | No secret values | Secret values are not placed inside ordinary configuration records |
-| Secret references | Secret references are used instead of secret values |
+| Secret references | Secret references are used instead of plaintext secret values |
 
 ## 5. What is NOT done in this phase
 

@@ -2,24 +2,22 @@
 
 ## 1. Purpose
 
-This document defines the secret registry schema for Blackline Digital's Universal Integration Platform.
+This document defines the secret registry schema for Blackline Digital's Secret Management Platform.
 
-Schema definition only; no secret registry is claimed as implemented unless separately verified.
+Schema definition only; no registry is claimed as implemented unless separately verified.
 
-## 2. Secret registry record
-
-Each secret registration record contains:
+## 2. Secret record fields
 
 | Field | Type | Description | Required |
 |-------|------|-------------|----------|
 | secret_id | UUID | Unique secret identifier | Yes |
 | secret_name | String | Human-readable secret name | Yes |
-| secret_category | String | Secret category (API key, database credential, etc.) | Yes |
-| classification | String | Security classification (Restricted, Confidential, Critical) | Yes |
+| secret_category | String | Secret category | Yes |
+| classification | String | Security classification | Yes |
 | provider_or_system | String | Provider or system association | Yes |
-| environment | String | Environment (development, staging, production) | Yes |
+| environment | String | Environment scope | Yes |
 | owning_division | String | Division responsible (01-22) | Yes |
-| owner_identity | String | Owner identity (principal ID) | Yes |
+| owner_identity | String | Owner identity | Yes |
 | storage_provider_reference | String | Reference to secure storage location | Yes |
 | version_id | UUID | Version identifier | Yes |
 | creation_date | Timestamp | Creation date | Yes |
@@ -36,7 +34,7 @@ Each secret registration record contains:
 
 | Rule | Description |
 |------|-------------|
-| No secret values | Secret values are never stored in the registry |
+| No secret values | Secret values are never stored in registry records |
 | Reference only | Registry records reference secure storage locations |
 | Unique identifier | Each secret has a unique identifier |
 | Classification required | Every secret must have a classification |

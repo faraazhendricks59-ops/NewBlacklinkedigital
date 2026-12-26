@@ -2,9 +2,9 @@
 
 ## 1. Purpose
 
-This document defines credential handling for AI providers in Blackline Digital's Universal Integration Platform.
+This document defines credential handling for AI providers in Blackline Digital's Secret Management Platform.
 
-Credential definition only; no AI provider credentials are claimed as implemented unless separately verified.
+Specification definition only; no AI provider credentials are claimed as implemented unless separately verified.
 
 ## 2. Credential fields
 

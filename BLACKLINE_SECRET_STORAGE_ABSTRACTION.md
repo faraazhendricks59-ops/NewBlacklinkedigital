@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-This document defines the secure storage abstraction for Blackline Digital's Universal Integration Platform.
+This document defines the secure storage abstraction for Blackline Digital's Secret Management Platform.
 
 Abstraction definition only; no storage abstraction is claimed as implemented unless separately verified.
 

@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-This document defines the secret classification system for Blackline Digital's secrets management platform.
+This document defines the secret classification system for Blackline Digital's Secret Management Platform.
 
 Classification definition only; no classification enforcement is claimed as implemented unless separately verified.
 
@@ -17,9 +17,9 @@ Classification definition only; no classification enforcement is claimed as impl
 ## 3. Classification handling requirements
 
 | Handling aspect | Restricted | Highly restricted | Critical |
-|----------------|------------|-------------------|----------|
-| Storage | Encrypted at rest | Encrypted at rest with key separation | Encrypted at rest with dedicated key |
-| Retrieval | Authorised retrieval | Authorised retrieval with secondary approval | Authorised retrieval with dual approval |
+|-----------------|------------|-------------------|----------|
+| Storage | Encrypted at rest | Encrypted at rest | Encrypted at rest with key separation |
+| Retrieval | Authorised retrieval | Authorised retrieval | Authorised retrieval with dual approval |
 | Execution contexts | Authorised services only | Authorised services with scoped access | Authorised services with scoped and time-limited access |
 | Logging restrictions | Metadata only, no values | Metadata only, no values | Metadata only, no values, access anonymised |
 | Rotation requirements | Regular rotation schedule | Frequent rotation schedule | Continuous rotation where supported |

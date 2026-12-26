@@ -2,13 +2,11 @@
 
 ## 1. Purpose
 
-This document defines the credential registry schema for Blackline Digital's Universal Integration Platform.
+This document defines the credential registry schema for Blackline Digital's Secret Management Platform.
 
-Credential registry definition only; no credential registry is claimed as implemented unless separately verified.
+Schema definition only; no credential registry is claimed as implemented unless separately verified.
 
 ## 2. Credential record
-
-Each credential record contains:
 
 | Field | Type | Description | Required |
 |-------|------|-------------|----------|

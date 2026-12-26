@@ -2,9 +2,9 @@
 
 ## 1. Purpose
 
-This document defines database credential handling standards for Blackline Digital's Universal Integration Platform.
+This document defines credential handling for internal services in Blackline Digital's Secret Management Platform.
 
-Standard definition only; no database credentials are deployed or activated.
+Specification definition only; no credential service is claimed as implemented unless separately verified.
 
 ## 2. Credential types
 

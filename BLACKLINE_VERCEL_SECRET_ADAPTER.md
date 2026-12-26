@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-This document defines the Vercel-specific credential adapter contract for Blackline Digital's Universal Integration Platform.
+This document defines the Vercel-specific credential adapter contract for Blackline Digital's Secret Management Platform.
 
 Adapter definition only; no adapter is claimed as implemented unless separately verified.
 
@@ -25,7 +25,7 @@ Adapter definition only; no adapter is claimed as implemented unless separately 
 | Rule | Description |
 |------|-------------|
 | No preview production credentials | Preview deployments do not inherit production credentials by default |
-| No client-side exposure | Private environment values are not exposed through public application bundles or build logs |
+| No client-side exposure | Private environment values are not exposed through client-side application bundles or build logs |
 | No live Vercel configuration changes | Live Vercel configuration is not changed |
 
 ## 4. What is NOT done in this phase

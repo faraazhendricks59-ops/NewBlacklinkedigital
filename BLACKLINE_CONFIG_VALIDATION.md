@@ -4,7 +4,7 @@
 
 This document defines reusable configuration validation for Blackline Digital's Secret Management Platform.
 
-Validation definition only; no validation is claimed as implemented unless separately verified.
+Validation definition only; no configuration validation is claimed as implemented unless separately verified.
 
 ## 2. Validation checks
 
@@ -23,7 +23,7 @@ Validation definition only; no validation is claimed as implemented unless separ
 | Incompatible versions | Incompatible versions are validated |
 | Contradictory configuration | Contradictory configuration is validated |
 
-## 3. Validation rules
+## 3. Rules
 
 | Rule | Description |
 |------|-------------|

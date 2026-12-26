@@ -2,9 +2,9 @@
 
 ## 1. Purpose
 
-This document defines credential handling for financial integrations in Blackline Digital's Universal Integration Platform.
+This document defines credential handling for financial integrations in Blackline Digital's Secret Management Platform.
 
-Credential definition only; no financial credentials are claimed as implemented unless separately verified.
+Specification definition only; no financial credentials are claimed as implemented unless separately verified.
 
 ## 2. Credential fields
 
@@ -20,8 +20,8 @@ Credential definition only; no financial credentials are claimed as implemented 
 ## 3. Classification
 
 | Element | Description |
-|---------|-------------|
-| Classification | Financial credentials receive critical classification |
+|-------|-------------|
+| Classification | Financial credentials receive Critical classification |
 
 ## 4. Rules
 

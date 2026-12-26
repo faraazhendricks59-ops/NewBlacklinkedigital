@@ -4,12 +4,12 @@
 
 This document defines the credential rotation lifecycle for Blackline Digital's Secret Management Platform.
 
-Lifecycle definition only; no rotation engine is claimed as implemented unless separately verified.
+Specification definition only; no rotation engine is claimed as implemented unless separately verified.
 
 ## 2. Rotation components
 
 | Element | Description |
-|---------|-------------|
+|-------|-------------|
 | Rotation policies | Rotation policies are defined |
 | Rotation schedules | Rotation schedules are defined |
 | Expiration warnings | Expiration warnings are provided |
@@ -17,6 +17,7 @@ Lifecycle definition only; no rotation engine is claimed as implemented unless s
 | New credential verification | New credential verification is performed |
 | Controlled transition | Controlled transition is supported |
 | Old credential revocation | Old credential revocation is supported |
+| Failure recovery | Failure recovery is supported |
 | Rotation audit | Rotation is audited |
 
 ## 3. Rotation states
@@ -28,7 +29,7 @@ Lifecycle definition only; no rotation engine is claimed as implemented unless s
 | Rotation requested | Rotation is requested |
 | New version created | New version is created |
 | Verification pending | Verification is pending |
-| Transitioning | Transition is in progress |
+| Transitioning | Transitioning is in progress |
 | Rotated | Credential is rotated |
 | Rotation failed | Rotation failed |
 | Expired | Credential is expired |

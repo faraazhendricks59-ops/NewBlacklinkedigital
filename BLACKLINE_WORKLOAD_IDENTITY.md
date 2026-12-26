@@ -2,9 +2,9 @@
 
 ## 1. Purpose
 
-This document defines credential handling for internal services in Blackline Digital's Universal Integration Platform.
+This document defines credential handling for internal services in Blackline Digital's Secret Management Platform.
 
-Service identity definition only; no service identity is claimed as implemented unless separately verified.
+Specification definition only; no workload identity service is claimed as implemented unless separately verified.
 
 ## 2. Workload identity fields
 

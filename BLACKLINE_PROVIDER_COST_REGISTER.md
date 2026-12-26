@@ -9,9 +9,9 @@ Register definition only; no provider evaluation is claimed as implemented unles
 ## 2. Evaluation criteria
 
 | Element | Description |
-|---------|-------------|
+|-------|-------------|
 | Security capabilities | Security capabilities are evaluated |
-| Encryption | Encryption capabilities are evaluated |
+| Encryption | Encryption is evaluated |
 | Access policies | Access policies are evaluated |
 | Versioning | Versioning is evaluated |
 | Rotation | Rotation is evaluated |

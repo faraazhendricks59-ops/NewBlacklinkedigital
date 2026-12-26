@@ -2,9 +2,9 @@
 
 ## 1. Purpose
 
-This document defines the secret management architecture for Blackline Digital's Division 09 — Secrets, Credentials and Configuration Security.
+This document defines the architecture for Blackline Digital's central secrets, credentials, and configuration management platform (Division 09 — Secrets, Credentials and Configuration Security).
 
-Architecture definition only; no secret management system is claimed as implemented unless separately verified.
+This document is architecture and design foundation only. No secret management service is deployed, no credentials are stored or rotated, and no production secrets are touched.
 
 ## 2. Scope
 
@@ -39,6 +39,7 @@ Architecture definition only; no secret management system is claimed as implemen
 - No database credentials are provisioned
 - No AI provider credentials are activated
 - No financial credential infrastructure is activated
+- No real credentials are stored or accessed
 
 ## 3. Platform purpose
 
@@ -82,14 +83,14 @@ Division 09 owns:
 
 | Principle | Description |
 |-----------|-------------|
-| Secret identity | Each secret has a unique, permanent identifier |
-| Separation of concerns | Secret metadata is separate from secret values |
-| Least privilege | Access is granted only for approved purposes |
-| Default deny | No secret retrieval without explicit authorisation |
-| Environment isolation | Credentials are scoped to specific environments |
-| Rotation readiness | All credentials support rotation |
-| Auditability | All secret access is audited |
-| Failure-safe | Secret retrieval fails closed on error |
+| Centralised authority | Central service governs all secrets and credentials |
+| Default deny | No access unless explicitly authorised |
+| Secret separation | Secret values are never stored in registry metadata |
+| Environment isolation | Credentials are scoped to environments |
+| Least privilege | Agents and services receive only scoped access |
+| Rotation ready | All credentials support rotation |
+| Auditability | All secret access is logged |
+| Failure-safe | Secret retrieval fails closed, not open |
 
 ## 6. What is NOT done in this phase
 
@@ -99,7 +100,6 @@ Division 09 owns:
 - No database credentials are provisioned
 - No AI provider credentials are activated
 - No financial credential infrastructure is activated
-- No real credentials are stored or accessed
 
 ---
-*Secret Architecture established for Phase 008 — architecture and contract foundation only*
+*Secret Architecture established for Phase 008*

@@ -2,14 +2,14 @@
 
 ## 1. Purpose
 
-This document defines emergency controls for Blackline Digital's Secret Management Platform.
+This document defines emergency revocation for Blackline Digital's Secret Management Platform.
 
-Emergency definition only; no emergency controls are claimed as implemented unless separately verified.
+Specification definition only; no emergency revocation system is claimed as implemented unless separately verified.
 
 ## 2. Emergency actions
 
 | Element | Description |
-|---------|-------------|
+|-------|-------------|
 | Individual credential revocation | Individual credential revocation is supported |
 | Provider connection suspension | Provider connection suspension is supported |
 | Agent credential suspension | Agent credential suspension is supported |
@@ -20,12 +20,13 @@ Emergency definition only; no emergency controls are claimed as implemented unle
 ## 3. Requirements
 
 | Element | Description |
-|---------|-------------|
+|-------|-------------|
 | Authorised actor | Authorised actor is required |
 | Emergency reason | Emergency reason is required |
-| Scope | Scope is defined |
+| Scope | Scope is required |
 | Timestamp | Timestamp is recorded |
 | Audit evidence | Audit evidence is preserved |
+| Notification | Notification is performed |
 | Recovery requirements | Recovery requirements are defined |
 
 ## 4. Rules
@@ -37,7 +38,7 @@ Emergency definition only; no emergency controls are claimed as implemented unle
 
 ## 5. What is NOT done in this phase
 
-- No emergency controls are deployed
+- No emergency revocation system is deployed
 - No credentials are revoked
 
 ---

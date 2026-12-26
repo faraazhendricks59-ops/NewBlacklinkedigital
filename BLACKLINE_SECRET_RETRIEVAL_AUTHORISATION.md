@@ -4,7 +4,7 @@
 
 This document defines the secret retrieval authorisation contract for Blackline Digital's Secret Management Platform.
 
-Contract definition only; no retrieval authorisation service is claimed as implemented unless separately verified.
+Contract definition only; no authorisation engine is claimed as implemented unless separately verified.
 
 ## 2. Authorisation evaluation fields
 
@@ -34,7 +34,7 @@ Contract definition only; no retrieval authorisation service is claimed as imple
 | Requires approval | Approval is required before retrieval |
 | Requires step-up authentication | Stronger authentication is required |
 
-## 4. Retrieval rules
+## 4. Rules
 
 | Rule | Description |
 |------|-------------|

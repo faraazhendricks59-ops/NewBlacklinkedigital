@@ -9,7 +9,7 @@ Standard definition only; no exposure prevention system is claimed as implemente
 ## 2. Prevention coverage
 
 | Element | Description |
-|---------|-------------|
+|-------|-------------|
 | Source-code scanning | Source code is scanned for secrets |
 | Commit scanning | Commits are scanned for secrets |
 | Configuration scanning | Configuration is scanned for secrets |

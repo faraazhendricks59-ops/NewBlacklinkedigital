@@ -4,12 +4,12 @@
 
 This document defines recovery requirements for Blackline Digital's Secret Management Platform.
 
-Recovery definition only; no recovery system is claimed as implemented unless separately verified.
+Architecture definition only; no recovery system is claimed as implemented unless separately verified.
 
 ## 2. Recovery coverage
 
 | Element | Description |
-|---------|-------------|
+|-------|-------------|
 | Secure storage provider outages | Secure storage provider outages are handled |
 | Secret reference failures | Secret reference failures are handled |
 | Credential corruption | Credential corruption is handled |
@@ -30,7 +30,7 @@ Recovery definition only; no recovery system is claimed as implemented unless se
 | No insecure backup | Insecure backup copies of secrets are not created |
 | Division 20 coordination | Operational recovery is coordinated with Division 20 |
 
-## 6. What is NOT done in this phase
+## 4. What is NOT done in this phase
 
 - No recovery system is deployed
 - No recovery procedures are tested

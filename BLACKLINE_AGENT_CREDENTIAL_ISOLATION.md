@@ -2,9 +2,9 @@
 
 ## 1. Purpose
 
-This document defines the agent credential isolation model for Blackline Digital's Universal Integration Platform.
+This document defines the agent credential isolation model for Blackline Digital's Secret Management Platform.
 
-Agent isolation definition only; no agent isolation is claimed as implemented unless separately verified.
+Isolation definition only; no isolation enforcement is claimed as implemented unless separately verified.
 
 ## 2. Agent credential fields
 
@@ -34,22 +34,22 @@ Agent isolation definition only; no agent isolation is claimed as implemented un
 
 ## 4. Agent prohibitions
 
-| Prohibition | Description |
-|-----------|-------------|
-| No unrestricted access | Agents do not receive unrestricted access to the secrets registry |
+| Rule | Description |
+|------|-------------|
+| No unrestricted access | Agents do not receive unrestricted access to the entire secrets registry |
 | No listing | Agents cannot list all secrets |
 | No exporting | Agents cannot export secret registries |
-| No unrelated credentials | Agents cannot read unrelated credentials |
+| No reading unrelated credentials | Agents cannot read unrelated credentials |
 | No copying owner credentials | Agents cannot copy owner credentials |
 | No persistence in memory | Agents cannot persist secrets in memory or workspace files |
 | No writing to source code | Agents cannot write credentials into source code |
-| No terminal output | Agents cannot print credentials in terminal output |
+| No printing credentials | Agents cannot print credentials in terminal output |
 | No sharing without authorisation | Agents cannot share credentials between agents without authorisation |
 | Task-scoped access | Credential access is scoped to the specific approved task |
 
 ## 5. What is NOT done in this phase
 
-- No agent credential isolation is deployed
+- No agent credential isolation service is deployed
 - No agent credentials are created
 
 ---

@@ -39,7 +39,7 @@ Specification definition only; no environment isolation is claimed as implemente
 
 ## 5. What is NOT done in this phase
 
-- No environment isolation is deployed
+- No environment isolation system is deployed
 - No credentials are isolated
 
 ---
