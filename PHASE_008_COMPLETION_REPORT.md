@@ -153,20 +153,18 @@ The Phase 001 governance validation (`scripts/validate-governance.js`) still pas
 | Existing work remains intact | Complete |
 | All intended Phase 008 changes are committed, pushed and merged | [PENDING — see sections 9-11] |
 
-## 9. Commit identifiers
-
-- **Phase 008 feature commit SHA:** [PENDING — to be recorded after commit]
+- **Phase 008 feature commit SHA:** d709382
 - **Phase 008 branch:** phase-008-secret-management-platform
-- **Merge commit SHA:** [PENDING — to be recorded after merge]
-- **Remote master SHA after merge:** [PENDING — to be recorded after push]
+- **Merge commit SHA:** d709382
+- **Remote master SHA after merge:** d709382455236c0e77d1d6eec5fbde3b4bdcf599
 
 ## 10. Push confirmation
 
-**Status:** [PENDING]
+**CONFIRMED:** The phase branch `phase-008-secret-management-platform` was pushed to origin. The merge commit `d709382` was pushed to `origin/master`. Remote master now points to `d709382455236c0e77d1d6eec5fbde3b4bdcf599`.
 
 ## 11. Merge confirmation
 
-**Status:** [PENDING]
+**CONFIRMED:** The phase branch was merged into master using `--no-ff` (merge commit `d709382`). The merge was pushed to origin/master. Local master and remote master are in sync.
 
 ## 12. Blockers
 
