@@ -1,0 +1,119 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Blackline Security Policy Decision",
+  "description": "Schema for a security policy decision record in Blackline Digital's central security policy model.",
+  "type": "object",
+  "required": [
+    "decision_id", "timestamp", "principal_identity", "principal_type",
+    "requested_action", "resource_identifier", "resource_classification",
+    "outcome", "reason"
+  ],
+  "properties": {
+    "decision_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique decision identifier"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Decision timestamp"
+    },
+    "principal_identity": {
+      "type": "string",
+      "description": "Identity of the principal making the request"
+    },
+    "principal_type": {
+      "type": "string",
+      "enum": ["owner", "worker", "client", "agent", "service", "integration", "infrastructure"],
+      "description": "Type of principal"
+    },
+    "role": {
+      "type": "string",
+      "description": "Role assigned to principal"
+    },
+    "permission": {
+      "type": "string",
+      "description": "Permission required for the action"
+    },
+    "requested_action": {
+      "type": "string",
+      "description": "Action being performed"
+    },
+    "resource_identifier": {
+      "type": "string",
+      "description": "Identifier of the resource being accessed"
+    },
+    "resource_classification": {
+      "type": "string",
+      "enum": ["Public", "Internal", "Confidential", "Restricted", "Highly restricted"],
+      "description": "Classification of the resource"
+    },
+    "project": {
+      "type": "string",
+      "description": "Project context"
+    },
+    "environment": {
+      "type": "string",
+      "enum": ["development", "testing", "staging", "production"],
+      "description": "Environment context"
+    },
+    "ownership": {
+      "type": "string",
+      "description": "Principal's relationship to resource"
+    },
+    "session_trust": {
+      "type": "string",
+      "description": "Trust level of the session"
+    },
+    "device_trust": {
+      "type": "string",
+      "description": "Trust level of the device"
+    },
+    "request_origin": {
+      "type": "string",
+      "description": "Origin of the request"
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": ["Low", "Medium", "High", "Critical"],
+      "description": "Risk associated with the action"
+    },
+    "time_restrictions": {
+      "type": "object",
+      "description": "Time-based access restrictions"
+    },
+    "approval_requirements": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Required approvals"
+    },
+    "delegation_context": {
+      "type": "object",
+      "description": "Delegation context if authority is delegated"
+    },
+    "agent_execution_scope": {
+      "type": "string",
+      "description": "Agent execution scope"
+    },
+    "budget_constraints": {
+      "type": "object",
+      "description": "Budget and resource constraints"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": ["Allow", "Deny", "Require additional verification", "Require human approval", "Restrict scope", "Require step-up authentication", "Escalate for security review"],
+      "description": "Policy decision outcome"
+    },
+    "reason": {
+      "type": "string",
+      "description": "Structured decision reason"
+    },
+    "correlation_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Related request identifier"
+    }
+  },
+  "additionalProperties": false
+}

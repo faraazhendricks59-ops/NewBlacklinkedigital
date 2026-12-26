@@ -1,0 +1,50 @@
+validation:
+  runAt: "2026-12-26T11:49:46.297Z"
+  passed: true
+  errorCount: 0
+  warningCount: 0
+  checks:
+    - id: P5-001
+      name: "All 24 Phase 005 deliverables exist"
+      passed: true
+      details: "All 24 deliverables present"
+    - id: P5-002
+      name: "Security JSON schemas are valid JSON"
+      passed: true
+      details: "schemas/security-policy.schema.json: valid; schemas/threat-register.schema.json: valid; schemas/security-event.schema.json: valid; schemas/risk-scoring.model.json: valid"
+    - id: P5-003
+      name: "Security SQL DDL defines security tables (>=4)"
+      passed: true
+      details: "4 CREATE TABLE statements"
+    - id: P5-004
+      name: "Security DDL includes key tables (policy decisions, threat register, audit events, exceptions)"
+      passed: true
+      details: "All key security tables present"
+    - id: P5-005
+      name: "Security migration design marked as not executed (no provider selected)"
+      passed: true
+      details: "Migration marked as design-only"
+    - id: P5-006
+      name: "Phase 001 governance validation still passes (200 phases, unique IDs)"
+      passed: true
+      details: "0 errors"
+    - id: P5-007
+      name: "No frontend implementation phases in backend roadmap"
+      passed: true
+      details: "No frontend implementation phases detected"
+    - id: P5-008
+      name: "No plaintext secrets in Phase 005 deliverables"
+      passed: true
+      details: "No plaintext secrets detected"
+    - id: P5-009
+      name: "No database provider hard-coded as selected (UDR-001 unresolved)"
+      passed: true
+      details: "No provider selected (design-only notation)"
+    - id: P5-010
+      name: "Initial threat register has threats defined"
+      passed: true
+      details: "20 unique threat IDs defined"
+    - id: P5-011
+      name: "Security requirements traceability matrix defined with identifiers and verification methods"
+      passed: true
+      details: "identifier scheme=true, traceability fields=true"

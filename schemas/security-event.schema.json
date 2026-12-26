@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Blackline Security Audit Event",
+  "description": "Schema for a security audit event in Blackline Digital's security monitoring system.",
+  "type": "object",
+  "required": [
+    "event_id", "timestamp", "event_type", "initiating_principal",
+    "affected_identity", "action", "outcome"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique event identifier"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Event timestamp"
+    },
+    "event_type": {
+      "type": "string",
+      "description": "Type of security event"
+    },
+    "initiating_principal": {
+      "type": "string",
+      "description": "Principal performing the action"
+    },
+    "affected_identity": {
+      "type": "string",
+      "description": "Identity affected by the action"
+    },
+    "action": {
+      "type": "string",
+      "description": "Action performed"
+    },
+    "outcome": {
+      "type": "string",
+      "description": "Outcome of the action"
+    },
+    "correlation_identifiers": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Related correlation identifiers"
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": ["Low", "Medium", "High", "Critical"],
+      "description": "Risk level of the event"
+    },
+    "environment": {
+      "type": "string",
+      "enum": ["development", "testing", "staging", "production"],
+      "description": "Environment where event occurred"
+    },
+    "resource_identifier": {
+      "type": "string",
+      "description": "Resource affected by the event"
+    },
+    "details": {
+      "type": "object",
+      "description": "Additional event details (no sensitive credentials)"
+    }
+  },
+  "additionalProperties": false
+}
