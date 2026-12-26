@@ -12,7 +12,9 @@
 - **Existing Secret Management infrastructure:** None (documentation-only repository).
 - **Existing secrets, credentials, or configuration systems:** None (documentation-only repository).
 - **Existing Cloudflare, Vercel, database, and integration configurations:** None (documentation-only repository).
-- **Existing authentication and authorisation interfaces:** None (documentation-only repository).
+- **Existing authentication and authorisation interfaces:** Phase 004 Identity and Workforce Access Management defines identity and authorisation interfaces; Phase 005 Security Architecture defines security principles.
+- **Existing framework and repository conventions:** Markdown documentation with structured Markdown tables; JSON schema files for structured data; JavaScript validation scripts with Node.js.
+- **Existing authentication and authorisation interfaces:** Phase 004 Identity and Workforce Access Management defines identity and authorisation interfaces; Phase 005 Security Architecture defines security principles.
 - **No contradictions or missing prerequisites** that block Phase 008. UDR-001 (database provider selection) remains unresolved and is documented as requiring owner input before provisioning.
 
 ## 2. What Was Created (25 deliverables + implementation foundation)
@@ -30,8 +32,8 @@
 | 9 | Cloudflare Secret Adapter Contract | BLACKLINE_CLOUDFLARE_SECRET_ADAPTER.md |
 | 10 | Vercel Secret Adapter Contract | BLACKLINE_VERCEL_SECRET_ADAPTER.md |
 | 11 | Database Credential Standard | BLACKLINE_DATABASE_CREDENTIAL_STANDARD.md |
-| 13 | AI Provider Credential Standard | BLACKLINE_AI_PROVIDER_CREDENTIAL.md |
-| 14 | Financial Credential Security Specification | BLACKLINE_FINANCIAL_CREDENTIAL.md |
+| 12 | AI Provider Credential Standard | BLACKLINE_AI_PROVIDER_CREDENTIAL.md |
+| 13 | Financial Credential Security Specification | BLACKLINE_FINANCIAL_CREDENTIAL.md |
 | 14 | Configuration Management Architecture | BLACKLINE_CONFIG_MANAGEMENT.md |
 | 15 | Configuration Validation Framework | BLACKLINE_CONFIG_VALIDATION.md |
 | 16 | Environment Isolation Specification | BLACKLINE_ENVIRONMENT_ISOLATION.md |
@@ -47,7 +49,7 @@
 
 ## 3. Implementation approach (honest about repository state)
 
-The repository is **documentation-only** — there is no source code, package.json, database, ORM, migration tooling, or runtime. Per Phase 008 §24 ("Create automated tests for implemented components") and the engineering standards (avoid unnecessary complexity; don't force a stack where none exists; evaluate the repository's current stack before selecting a provider), Phase 008 delivers:
+The repository is **documentation-only** — there is no source code, package.json, database, ORM, migration tooling, or runtime. Per Phase 008 §25 ("Create automated tests for implemented components") and the engineering standards (avoid unnecessary complexity; don't force a stack where none exists; evaluate the repository's current stack before selecting a provider), Phase 008 delivers:
 
 - **Schema/contract foundation:** JSON schemas for secret registry, credential registry, and secret retrieval request (logical validation only).
 - **Validation foundation:** Automated validation script (10 checks P8-001 to P8-010) and test suite.
@@ -88,7 +90,7 @@ Validation script: `scripts/validate-phase-008.js` (10 checks P8-001 to P8-010)
 |-------|------|--------|
 | P8-001 | All 25 Phase 008 deliverables exist | PASS |
 | P8-002 | Secret registry, credential registry, and secret retrieval JSON schemas are valid JSON | PASS |
-| P8-003 | No plaintext secrets in Phase 008 deliverables | PASS |
+| P8-004 | No plaintext secrets in Phase 008 deliverables | PASS |
 | P8-005 | No database provider hard-coded as selected (UDR-001 unresolved) | PASS |
 | P7-006 | Phase 001 governance validation still passes | PASS (0 errors) |
 | P8-007 | Secret registry schema has required fields | PASS |

@@ -2,91 +2,63 @@
 
 ## 1. Purpose
 
-This document defines the security architecture for Blackline Digital — the central security, privacy and trust architecture that governs every part of the operating system.
+This document establishes the security architecture for Blackline Digital's internal operating system. It defines the security architecture principles, security domains, security controls, and security governance model that govern all backend phases.
 
-Security architecture definition only; no security service is claimed as implemented unless separately verified.
+Architecture documentation only; no security controls are claimed as implemented unless separately verified.
 
-## 2. Scope
+## 2. Security Architecture Principles
 
-### In scope
-- Security architecture standards and ownership boundaries
-- Security control catalogue
-- Security policy hierarchy
-- Trust boundary model
-- Threat modelling methodology and initial threat register
-- Central security policy enforcement contracts
-- Application and API security standards
-- Data classification and privacy architecture
-- Cryptographic standards
-- Network and edge security requirements
-- AI agent and tool security
-- Secure file handling
-- Abuse prevention and rate limiting
-- Security monitoring and audit contracts
-- Vulnerability management standard
-- Incident response security interfaces
-- Security ownership and responsibility matrix
-- Security requirements traceability
-- Security testing strategy
-- Security architecture decision records
+| Principle | Description |
+|-----------|-------------|
+| Defense in Depth | Multiple, layered security controls protect every layer of the system |
+| Least Privilege | Every principal receives only the minimum permissions necessary |
+| Default Deny | Access is denied by default; explicit authorization is required |
+| Identity-Centric Security | All access decisions are based on verified identity |
+| Defense in Breadth | Security controls span all layers: network, application, data, identity |
+| Security by Design | Security is built into every layer from the ground up |
+| Auditability | All security-relevant events are logged and auditable |
+| Separation of Duties | Critical functions are separated to prevent single points of compromise |
 
-### Out of scope (deferred to later phases)
-- Security service deployment (depends on UDR-001 database provider selection)
-- Production security monitoring activation (Division 20)
-- Secrets platform implementation (Division 09)
-- Cloudflare/WAF configuration changes (Division 06 — no live infrastructure changes)
-- Payment system activation
-- Legal compliance or certification claims
+## 3. Security Domains
 
-## 3. Security architecture standards
+| Domain | Purpose | Key Controls |
+|--------|-----------|--------------|
+| Identity & Access Management | Identity lifecycle, authentication, authorization | RBAC, ABAC, MFA, session management |
+| Data Protection | Encryption, classification, key management | Encryption at rest/in transit, key management |
+| Network Security | Network segmentation, edge protection | WAF, DDoS protection, network segmentation |
+| Application Security | Secure coding, API security, input validation | Input validation, output encoding, API security |
+| Agent Security | Agent identity, capability boundaries, agent permissions | Agent identity, capability scoping, tool access limits |
+| Audit & Monitoring | Audit logging, security monitoring, incident response | Audit logs, SIEM, incident response |
+| Governance & Risk | Security policies, risk assessment, compliance | Security policies, risk assessments, compliance audits |
 
-Blackline's security architecture follows these standards:
+## 4. Security Boundaries
 
-- **Server-side enforcement**: All authorisation decisions enforced on the server; no client-side bypass
-- **Default deny**: No access unless explicitly granted
-- **Central authority model**: One security policy model serves all divisions; no competing security systems
-- **No bypass**: No agent, worker, integration, or service may bypass the central authority model
-- **Defence in depth**: Multiple layers of security controls
-- **Least privilege**: Principals receive only the permissions needed for their role and scope
-- **Zero trust**: Never trust a request solely because it originates internally
-- **Auditability**: All security-relevant decisions are logged
-- **Failure-safe**: Security controls fail closed, not open
+| Boundary | Description | Controls |
+|----------|-------------|------------|
+| Network Boundary | External network to internal services | WAF, DDoS protection, TLS, network segmentation |
+| Identity Boundary | Unauthenticated to authenticated access | Authentication, MFA, identity verification |
+| Authorization Boundary | Unauthorized to authorized access | RBAC, ABAC, permission checks |
+| Data Boundary | Public to confidential/restricted data | Encryption, data classification, access controls |
+| Agent Boundary | Human to AI agent, agent to agent | Agent identity, capability scoping, tool access limits |
+| Control Plane Boundary | Control plane to workload execution | Service identity, service-to-service auth, emergency controls |
 
-## 4. Division boundaries
+## 5. Security Controls
 
-| Division | Responsibility | Relationship to Phase 005 |
-|----------|---------------|--------------------------|
-| Division 01 | Architecture governance | Approves security architecture decisions |
-| Division 02 | Core Platform and Control Plane | Consumes security policy; registers services |
-| Division 03 | Database and Data Architecture | Implements data protection at rest |
-| Division 04 | Identity, Workforce and Access Management | Provides identity and authentication; Phase 005 integrates |
-| Division 05 | Security, Privacy and Trust Architecture | **Owns this phase**; defines security standards |
-| Division 06 | Cloudflare Infrastructure and Edge Systems | Implements edge security per Section 10 |
-| Division 08 | Integration and API Platform | Implements API security per Section 7 |
-| Division 09 | Secrets, Credentials and Configuration Security | Implements secrets management per Section 9 |
-| Division 13 | Isolated Dev and Execution Infrastructure | Implements execution isolation per Section 11 |
-| Division 15 | Software Supply Chain and Delivery | Implements supply-chain security per Section 15 |
-| Division 20 | Observability, Reliability and Business Continuity | Implements monitoring and incident response per Sections 14, 16 |
-| Division 21 | Governance, Risk and Controlled Evolution | Implements risk management per Section 15 |
-
-Division 05 defines security contracts and coordination requirements. It does not absorb implementation responsibilities of other divisions.
-
-## 5. Security ownership
-
-The Division 05 security owner is responsible for:
-- Maintaining the security architecture and policy hierarchy
-- Maintaining the threat register
-- Reviewing security exceptions
-- Coordinating security reviews across divisions
-- Tracking security control maturity
+| Control | Description | Implementation Layer |
+|---------|-------------|---------------------|
+| Authentication | Verify identity of all principals | Identity provider, MFA, service-to-service auth |
+| Authorization | Enforce permissions for all actions | RBAC, ABAC, policy engine |
+| Encryption | Protect data at rest and in transit | TLS 1.2+, encryption at rest, key management |
+| Audit Logging | Record all security-relevant events | Immutable audit logs, SIEM integration |
+| Rate Limiting | Prevent abuse and brute-force attacks | Rate limiting, circuit breakers |
+| Secrets Management | Secure storage and retrieval of credentials | Secrets management, key management, rotation |
 
 ## 6. What is NOT done in this phase
 
-- No security service is deployed
-- No live infrastructure is changed (no DNS, firewall, Cloudflare, routing changes)
-- No paid security services are activated
-- No legal compliance or certification is claimed
-- No production deployment occurs
+- No security infrastructure is deployed
+- No security controls are activated
+- No credentials are stored or managed
+- No production security controls are activated
 
 ---
-*Security Architecture established for Phase 005 — architecture and standards foundation only*
+*Security Architecture established for Phase 008*
