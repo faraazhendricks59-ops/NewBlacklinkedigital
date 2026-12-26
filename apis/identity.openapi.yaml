@@ -1,0 +1,562 @@
+openapi: 3.0.3
+info:
+  title: Blackline Identity API
+  version: "1.0.0"
+  description: Internal API contracts for Blackline Digital's Identity, Workforce and Access Management (Division 04). Backend-first; no frontend implementation.
+servers:
+  - url: /v1
+    description: Identity API base path
+paths:
+  /identities:
+    post:
+      summary: Register a new identity
+      operationId: registerIdentity
+      security:
+        - ServiceAuth: []
+        - OperatorAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IdentityRegistrationRequest'
+      responses:
+        '201':
+          description: Identity registered
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+  /identities/{identityId}:
+    get:
+      summary: Look up an identity
+      operationId: getIdentity
+      security:
+        - ServiceAuth: []
+        - OperatorAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdentityId'
+      responses:
+        '200':
+          description: Identity record
+        '404':
+          $ref: '#/components/responses/Error'
+    post:
+      summary: Verify an identity
+      operationId: verifyIdentity
+      security:
+        - OperatorAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdentityId'
+      responses:
+        '200':
+          description: Identity verified
+        '403':
+          $ref: '#/components/responses/Error'
+  /auth/authenticate:
+    post:
+      summary: Authenticate a principal
+      operationId: authenticate
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthenticationRequest'
+      responses:
+        '200':
+          description: Authentication succeeded
+        '401':
+          $ref: '#/components/responses/Error'
+  /sessions:
+    post:
+      summary: Create a session
+      operationId: createSession
+      security:
+        - ServiceAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SessionRequest'
+      responses:
+        '201':
+          description: Session created
+        '401':
+          $ref: '#/components/responses/Error'
+    get:
+      summary: Validate a session
+      operationId: validateSession
+      security:
+        - ServiceAuth: []
+      parameters:
+        - name: sessionId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Session valid
+        '401':
+          $ref: '#/components/responses/Error'
+    delete:
+      summary: Revoke a session
+      operationId: revokeSession
+      security:
+        - ServiceAuth: []
+      parameters:
+        - name: sessionId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Session revoked
+  /sessions/{sessionId}/refresh:
+    post:
+      summary: Refresh a session
+      operationId: refreshSession
+      security:
+        - ServiceAuth: []
+      parameters:
+        - $ref: '#/components/parameters/SessionId'
+      responses:
+        '200':
+          description: Session refreshed
+  /mfa/enrol:
+    post:
+      summary: Enrol in MFA
+      operationId: enrolMFA
+      security:
+        - ServiceAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MFAEnrolmentRequest'
+      responses:
+        '201':
+          description: MFA enrolled
+        '400':
+          $ref: '#/components/responses/Error'
+  /mfa/verify:
+    post:
+      summary: Verify MFA
+      operationId: verifyMFA
+      security:
+        - ServiceAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MFAVerificationRequest'
+      responses:
+        '200':
+          description: MFA verified
+        '401':
+          $ref: '#/components/responses/Error'
+  /auth/recover:
+    post:
+      summary: Password recovery
+      operationId: passwordRecovery
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordRecoveryRequest'
+      responses:
+        '202':
+          description: Recovery initiated
+        '400':
+          $ref: '#/components/responses/Error'
+  /passkeys/register:
+    post:
+      summary: Register a passkey
+      operationId: registerPasskey
+      security:
+        - ServiceAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasskeyRegistrationRequest'
+      responses:
+        '201':
+          description: Passkey registered
+  /roles:
+    post:
+      summary: Create or manage a role
+      operationId: manageRole
+      security:
+        - OperatorAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoleRequest'
+      responses:
+        '201':
+          description: Role created
+        '403':
+          $ref: '#/components/responses/Error'
+  /permissions:
+    get:
+      summary: Look up permissions
+      operationId: lookupPermissions
+      security:
+        - ServiceAuth: []
+        - OperatorAuth: []
+      responses:
+        '200':
+          description: Permission list
+  /authz/evaluate:
+    post:
+      summary: Evaluate authorisation
+      operationId: evaluateAuthorisation
+      security:
+        - ServiceAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthorisationRequest'
+      responses:
+        '200':
+          description: Authorisation decision
+        '403':
+          $ref: '#/components/responses/Error'
+  /scopes:
+    post:
+      summary: Assign scope
+      operationId: assignScope
+      security:
+        - OperatorAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScopeAssignmentRequest'
+      responses:
+        '201':
+          description: Scope assigned
+  /workforce/onboard:
+    post:
+      summary: Onboard a worker
+      operationId: onboardWorker
+      security:
+        - OperatorAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OnboardingRequest'
+      responses:
+        '201':
+          description: Worker onboarded
+  /workforce/offboard:
+    post:
+      summary: Offboard a worker
+      operationId: offboardWorker
+      security:
+        - OperatorAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OffboardingRequest'
+      responses:
+        '200':
+          description: Worker offboarded
+  /agents:
+    post:
+      summary: Register an agent identity
+      operationId: registerAgent
+      security:
+        - OperatorAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AgentRegistrationRequest'
+      responses:
+        '201':
+          description: Agent registered
+  /services/identity:
+    post:
+      summary: Register a service identity
+      operationId: registerServiceIdentity
+      security:
+        - ServiceAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ServiceIdentityRequest'
+      responses:
+        '201':
+          description: Service identity registered
+  /integrations/identity:
+    post:
+      summary: Register an integration identity
+      operationId: registerIntegrationIdentity
+      security:
+        - OperatorAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IntegrationIdentityRequest'
+      responses:
+        '201':
+          description: Integration identity registered
+  /delegations:
+    post:
+      summary: Create a delegation
+      operationId: createDelegation
+      security:
+        - ServiceAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DelegationRequest'
+      responses:
+        '201':
+          description: Delegation created
+  /access-reviews:
+    post:
+      summary: Create an access review
+      operationId: createAccessReview
+      security:
+        - OperatorAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AccessReviewRequest'
+      responses:
+        '201':
+          description: Access review created
+components:
+  securitySchemes:
+    ServiceAuth:
+      type: http
+      scheme: bearer
+      format: jwt
+      description: Service identity token
+    OperatorAuth:
+      type: http
+      scheme: bearer
+      format: jwt
+      description: Operator identity token
+  parameters:
+    IdentityId:
+      name: identityId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    SessionId:
+      name: sessionId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+  responses:
+    Error:
+      description: Error response
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    IdentityRegistrationRequest:
+      type: object
+      required: [identityName, principalType, owningDivision, environment]
+      properties:
+        identityName:
+          type: string
+        principalType:
+          type: string
+        owningDivision:
+          type: string
+        environment:
+          type: string
+    AuthenticationRequest:
+      type: object
+      required: [identityReference, credentials]
+      properties:
+        identityReference:
+          type: string
+        credentials:
+          type: object
+    SessionRequest:
+      type: object
+      required: [identityId]
+      properties:
+        identityId:
+          type: string
+        deviceMetadata:
+          type: object
+    MFAEnrolmentRequest:
+      type: object
+      required: [methodType]
+      properties:
+        methodType:
+          type: string
+    MFAVerificationRequest:
+      type: object
+      required: [challengeId, response]
+      properties:
+        challengeId:
+          type: string
+        response:
+          type: string
+    PasswordRecoveryRequest:
+      type: object
+      required: [identityReference]
+      properties:
+        identityReference:
+          type: string
+    PasskeyRegistrationRequest:
+      type: object
+      required: [credentialData]
+      properties:
+        credentialData:
+          type: object
+    RoleRequest:
+      type: object
+      required: [roleName, owningDivision]
+      properties:
+        roleName:
+          type: string
+        description:
+          type: string
+        owningDivision:
+          type: string
+    AuthorisationRequest:
+      type: object
+      required: [identityId, action, resourceType, resourceId]
+      properties:
+        identityId:
+          type: string
+        action:
+          type: string
+        resourceType:
+          type: string
+        resourceId:
+          type: string
+        context:
+          type: object
+    ScopeAssignmentRequest:
+      type: object
+      required: [identityId, scope]
+      properties:
+        identityId:
+          type: string
+        scope:
+          type: string
+    OnboardingRequest:
+      type: object
+      required: [email, roleAssignments]
+      properties:
+        email:
+          type: string
+        roleAssignments:
+          type: array
+          items:
+            type: string
+    OffboardingRequest:
+      type: object
+      required: [identityId]
+      properties:
+        identityId:
+          type: string
+    AgentRegistrationRequest:
+      type: object
+      required: [agentName, sponsoringAuthority, environment]
+      properties:
+        agentName:
+          type: string
+        agentType:
+          type: string
+        sponsoringAuthority:
+          type: string
+        environment:
+          type: string
+    ServiceIdentityRequest:
+      type: object
+      required: [serviceName, owningDivision, environment]
+      properties:
+        serviceName:
+          type: string
+        owningDivision:
+          type: string
+        environment:
+          type: string
+    IntegrationIdentityRequest:
+      type: object
+      required: [integrationName, provider, owningDivision]
+      properties:
+        integrationName:
+          type: string
+        provider:
+          type: string
+        owningDivision:
+          type: string
+    DelegationRequest:
+      type: object
+      required: [delegationRecipientId, delegatedPermissions, expiration]
+      properties:
+        delegationRecipientId:
+          type: string
+        delegatedPermissions:
+          type: array
+          items:
+            type: string
+        expiration:
+          type: string
+          format: date-time
+    AccessReviewRequest:
+      type: object
+      required: [reviewScope, reviewerId]
+      properties:
+        reviewScope:
+          type: string
+        reviewerId:
+          type: string
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            details:
+              type: object

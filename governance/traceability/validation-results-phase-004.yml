@@ -1,0 +1,46 @@
+validation:
+  runAt: "2026-12-26T11:23:44.084Z"
+  passed: true
+  errorCount: 0
+  warningCount: 0
+  checks:
+    - id: P4-001
+      name: "All 21 Phase 004 deliverables exist"
+      passed: true
+      details: "All 21 deliverables present"
+    - id: P4-002
+      name: "Identity SQL DDL defines identity tables (>=10)"
+      passed: true
+      details: "11 CREATE TABLE statements"
+    - id: P4-003
+      name: "SQL DDL includes key identity tables (identities, sessions, roles, permissions, invitations, delegations)"
+      passed: true
+      details: "All key identity tables present"
+    - id: P4-004
+      name: "Identity migration design marked as not executed (no provider selected)"
+      passed: true
+      details: "Migration marked as design-only"
+    - id: P4-005
+      name: "Phase 001 governance validation still passes (200 phases, unique IDs)"
+      passed: true
+      details: "0 errors"
+    - id: P4-006
+      name: "Identity OpenAPI contract is parseable (openapi 3.x, info, paths)"
+      passed: true
+      details: "openapi=true, info=true, paths=true"
+    - id: P4-007
+      name: "Identity contract defines auth, sessions, and authorisation endpoints"
+      passed: true
+      details: "auth=true, sessions=true, authorisation=true"
+    - id: P4-008
+      name: "No frontend implementation phases in backend roadmap"
+      passed: true
+      details: "No frontend implementation phases detected"
+    - id: P4-009
+      name: "No plaintext secrets in Phase 004 deliverables"
+      passed: true
+      details: "No plaintext secrets detected"
+    - id: P4-010
+      name: "No database provider hard-coded as selected (UDR-001 unresolved)"
+      passed: true
+      details: "No provider selected (design-only notation)"
