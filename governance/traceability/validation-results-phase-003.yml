@@ -1,0 +1,46 @@
+validation:
+  runAt: "2026-12-26T09:52:12.745Z"
+  passed: true
+  errorCount: 0
+  warningCount: 0
+  checks:
+    - id: P3-001
+      name: "All 20 Phase 003 deliverables exist"
+      passed: true
+      details: "All 20 deliverables present"
+    - id: P3-002
+      name: "Canonical SQL DDL defines core data domain tables (>=10)"
+      passed: true
+      details: "13 CREATE TABLE statements"
+    - id: P3-003
+      name: "SQL DDL includes key domain tables (services, orgs, workers, clients, projects, invoices, payments, outbox)"
+      passed: true
+      details: "All key domain tables present"
+    - id: P3-004
+      name: "SQL DDL uses soft deletion (deleted_at) and ON DELETE RESTRICT"
+      passed: true
+      details: "Soft deletion and RESTRICT foreign keys present"
+    - id: P3-005
+      name: "Initial migration design exists with metadata (author, status, compatibility)"
+      passed: true
+      details: "Migration metadata present"
+    - id: P3-006
+      name: "Migration design marked as not executed (no provider selected)"
+      passed: true
+      details: "Migration marked as design-only"
+    - id: P3-007
+      name: "Phase 001 governance validation still passes (200 phases, unique IDs)"
+      passed: true
+      details: "0 errors"
+    - id: P3-008
+      name: "No frontend implementation phases in backend roadmap"
+      passed: true
+      details: "No frontend implementation phases detected"
+    - id: P3-009
+      name: "No plaintext secrets in Phase 003 deliverables"
+      passed: true
+      details: "No plaintext secrets detected"
+    - id: P3-010
+      name: "No database provider hard-coded as selected (UDR-001 unresolved)"
+      passed: true
+      details: "No provider selected (design-only notation)"

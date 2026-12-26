@@ -1,0 +1,22 @@
+-- Blackline Digital Migration 0001
+-- Description: Initial canonical schema (logical design only)
+-- Division: 03 — Database and Data Architecture
+-- Phase: 003
+-- Status: DESIGN ONLY — not executed against any provider
+--
+-- UDR-001 (database provider selection) is unresolved. This migration is a
+-- logical design artifact that must be adapted and validated against the
+-- selected provider before execution. It is NOT executed in Phase 003.
+
+-- Up migration:
+--   Creates the canonical schema defined in schemas/blackline-data-model.sql.
+--
+-- Down migration:
+--   Not provided for the initial schema (initial creation has no reversible
+--   target). Future migrations include down migrations where possible.
+
+-- Migration metadata:
+--   author: Division 03 — Database and Data Architecture
+--   reviewed_by: Division 01 — Architecture Governance (pending)
+--   compatibility_window: none (initial schema)
+--   data_backfill: none (initial schema)
