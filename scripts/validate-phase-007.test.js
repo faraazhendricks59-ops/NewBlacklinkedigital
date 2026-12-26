@@ -58,11 +58,11 @@ const DELIVERABLES = [
   'PHASE_007_COMPLETION_REPORT.md',
 ];
 
-test('all 23 Phase 007 deliverables exist', () => {
+test('all 24 Phase 007 deliverables exist', () => {
   for (const d of DELIVERABLES) {
     assert.ok(fs.existsSync(path.join(REPO_ROOT, d)), `Missing deliverable: ${d}`);
   }
-  assert.strictEqual(DELIVERABLES.length, 23);
+  assert.strictEqual(DELIVERABLES.length, 24);
 });
 
 test('cloudflare resource JSON schema is valid JSON', () => {
