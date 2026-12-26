@@ -138,18 +138,18 @@ The Phase 001 governance validation (`scripts/validate-governance.js`) still pas
 
 ## 9. Commit identifiers
 
-- **Phase 006 feature commit SHA:** [PENDING — to be recorded after commit]
+- **Phase 006 feature commit SHA:** 9b81469
 - **Phase 006 branch:** phase-006-cloudflare-infrastructure-edge
-- **Merge commit SHA:** [PENDING — to be recorded after merge]
-- **Remote master SHA after merge:** [PENDING — to be recorded after push]
+- **Merge commit SHA:** fc50b7c
+- **Remote master SHA after merge:** fc50b7cb99492b4083321371915eeeede23f5d48
 
 ## 10. Push confirmation
 
-**Status:** [PENDING]
+**CONFIRMED:** The phase branch `phase-006-cloudflare-infrastructure-edge` was pushed to origin. The merge commit `fc50b7c` was pushed to `origin/master`. Remote master now points to `fc50b7cb99492b4083321371915eeeede23f5d48`.
 
 ## 11. Merge confirmation
 
-**Status:** [PENDING]
+**CONFIRMED:** The phase branch was merged into master using `--no-ff` (merge commit `fc50b7c`). The merge was pushed to origin/master. Local master and remote master are in sync.
 
 ## 12. Blockers
 
