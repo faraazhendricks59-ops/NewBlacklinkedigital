@@ -277,7 +277,7 @@ function main() {
   checkNoSecrets();
   checkNoProviderSelected();
   checkPhase001Governance();
-  checkResourceNaming();
+  checkNamingConventions();
   checkNoLiveChanges();
   checkIntegrationBoundaries();
 
