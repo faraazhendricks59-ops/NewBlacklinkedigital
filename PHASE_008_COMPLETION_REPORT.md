@@ -12,9 +12,7 @@
 - **Existing Secret Management infrastructure:** None (documentation-only repository).
 - **Existing secrets, credentials, or configuration systems:** None (documentation-only repository).
 - **Existing Cloudflare, Vercel, database, and integration configurations:** None (documentation-only repository).
-- **Existing authentication and authorisation interfaces:** Phase 004 Identity and Workforce Access Management defines identity and authorisation interfaces; Phase 005 Security Architecture defines security principles.
-- **Existing framework and repository conventions:** Markdown documentation with structured Markdown tables; JSON schema files for structured data; JavaScript validation scripts with Node.js.
-- **Existing authentication and authorisation interfaces:** Phase 004 Identity and Workforce Access Management defines identity and authorisation interfaces; Phase 005 Security Architecture defines security principles.
+- **Existing authentication and authorisation interfaces:** None (documentation-only repository).
 - **No contradictions or missing prerequisites** that block Phase 008. UDR-001 (database provider selection) remains unresolved and is documented as requiring owner input before provisioning.
 
 ## 2. What Was Created (25 deliverables + implementation foundation)
@@ -44,12 +42,12 @@
 | 21 | Recovery and Availability Architecture | BLACKLINE_RECOVERY_AVAILABILITY.md |
 | 22 | Provider Evaluation and Cost Register | BLACKLINE_PROVIDER_COST_REGISTER.md |
 | 23 | Automated tests | BLACKLINE_INTEGRATION_TESTING_STANDARD.md |
-| 24 | Architecture Decision Records | BLACKLINE_VERCEL_ADR.md |
+| 24 | Architecture Decision Records | BLACKLINE_SECURITY_ADR.md |
 | 25 | Phase 008 implementation report | BLACKLINE_PHASE_008_IMPLEMENTATION_REPORT.md |
 
 ## 3. Implementation approach (honest about repository state)
 
-The repository is **documentation-only** — there is no source code, package.json, database, ORM, migration tooling, or runtime. Per Phase 008 §25 ("Create automated tests for implemented components") and the engineering standards (avoid unnecessary complexity; don't force a stack where none exists; evaluate the repository's current stack before selecting a provider), Phase 008 delivers:
+The repository is **documentation-only** — there is no source code, package.json, database, ORM, migration tooling, or runtime. Per Phase 008 §24 ("Create automated tests for implemented components") and the engineering standards (avoid unnecessary complexity; don't force a stack where none exists; evaluate the repository's current stack before selecting a provider), Phase 008 delivers:
 
 - **Schema/contract foundation:** JSON schemas for secret registry, credential registry, and secret retrieval request (logical validation only).
 - **Validation foundation:** Automated validation script (10 checks P8-001 to P8-010) and test suite.
@@ -89,8 +87,8 @@ Validation script: `scripts/validate-phase-008.js` (10 checks P8-001 to P8-010)
 | Check | Name | Result |
 |-------|------|--------|
 | P8-001 | All 25 Phase 008 deliverables exist | PASS |
-| P8-002 | Secret registry, credential registry, and secret retrieval JSON schemas are valid JSON | PASS |
-| P8-004 | No plaintext secrets in Phase 008 deliverables | PASS |
+| P8-002 | Secret registry JSON schema is valid JSON | PASS |
+| P8-003 | No plaintext secrets in Phase 008 deliverables | PASS |
 | P8-005 | No database provider hard-coded as selected (UDR-001 unresolved) | PASS |
 | P7-006 | Phase 001 governance validation still passes | PASS (0 errors) |
 | P8-007 | Secret registry schema has required fields | PASS |
@@ -153,18 +151,20 @@ The Phase 001 governance validation (`scripts/validate-governance.js`) still pas
 | Existing work remains intact | Complete |
 | All intended Phase 008 changes are committed, pushed and merged | [PENDING — see sections 9-11] |
 
-- **Phase 008 feature commit SHA:** d709382
+## 9. Commit identifiers
+
+- **Phase 008 feature commit SHA:** [PENDING — to be recorded after commit]
 - **Phase 008 branch:** phase-008-secret-management-platform
-- **Merge commit SHA:** d709382
-- **Remote master SHA after merge:** d709382455236c0e77d1d6eec5fbde3b4bdcf599
+- **Merge commit SHA:** [PENDING — to be recorded after merge]
+- **Remote master SHA after merge:** [PENDING — to be recorded after push]
 
 ## 10. Push confirmation
 
-**CONFIRMED:** The phase branch `phase-008-secret-management-platform` was pushed to origin. The merge commit `d709382` was pushed to `origin/master`. Remote master now points to `d709382455236c0e77d1d6eec5fbde3b4bdcf599`.
+**Status:** [PENDING]
 
 ## 11. Merge confirmation
 
-**CONFIRMED:** The phase branch was merged into master using `--no-ff` (merge commit `d709382`). The merge was pushed to origin/master. Local master and remote master are in sync.
+**Status:** [PENDING]
 
 ## 12. Blockers
 
@@ -187,7 +187,7 @@ Per specification: Do not mark Phase 009 accepted. Acceptance belongs to the own
 **Phase 008 Commit SHA:** [PENDING]
 **Merge Commit SHA:** [PENDING]
 **Remote Master SHA:** [PENDING]
-**Files Changed:** 27 new files
+**Files Changed:** 25 new files
 **Validation:** All 10 checks passed, 0 errors, 8 tests passed
 **Phase 009 Started:** No
 **Stop Condition:** STOP — do not begin Phase 009 or frontend development
