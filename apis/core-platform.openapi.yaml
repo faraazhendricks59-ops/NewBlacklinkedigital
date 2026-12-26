@@ -1,0 +1,539 @@
+openapi: 3.0.3
+info:
+  title: Blackline Core Platform API
+  version: "1.0.0"
+  description: Internal API contracts for Blackline Digital's Core Platform (Division 02). Backend-first; no frontend implementation.
+servers:
+  - url: /v1
+    description: Core Platform API base path
+paths:
+  /services:
+    post:
+      summary: Register a new platform service
+      operationId: registerService
+      security:
+        - ServiceAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ServiceRegistrationRequest'
+      responses:
+        '201':
+          description: Service registered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceRecord'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+  /services/{serviceId}:
+    get:
+      summary: Retrieve service metadata
+      operationId: getService
+      security:
+        - ServiceAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ServiceId'
+      responses:
+        '200':
+          description: Service metadata
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceRecord'
+        '404':
+          $ref: '#/components/responses/Error'
+    patch:
+      summary: Update service status
+      operationId: updateServiceStatus
+      security:
+        - ServiceAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ServiceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ServiceStatusUpdate'
+      responses:
+        '200':
+          description: Status updated
+        '404':
+          $ref: '#/components/responses/Error'
+  /discovery:
+    get:
+      summary: Discover services
+      operationId: discoverServices
+      security:
+        - ServiceAuth: []
+      parameters:
+        - name: serviceIdentity
+          in: query
+          schema:
+            type: string
+        - name: serviceName
+          in: query
+            schema:
+              type: string
+        - name: environment
+          in: query
+            schema:
+              type: string
+      responses:
+        '200':
+          description: Discovery results
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ServiceRecord'
+  /capabilities:
+    post:
+      summary: Register a capability
+      operationId: registerCapability
+      security:
+        - ServiceAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CapabilityRegistrationRequest'
+      responses:
+        '201':
+          description: Capability registered
+        '400':
+          $ref: '#/components/responses/Error'
+  /config/{key}:
+    get:
+      summary: Retrieve configuration
+      operationId: getConfiguration
+      security:
+        - ServiceAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ConfigKey'
+      responses:
+        '200':
+          description: Configuration value
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConfigurationValue'
+        '404':
+          $ref: '#/components/responses/Error'
+    put:
+      summary: Update configuration
+      operationId: updateConfiguration
+      security:
+        - ServiceAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ConfigKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConfigurationUpdate'
+      responses:
+        '200':
+          description: Configuration updated
+        '400':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+  /features/{featureId}/state:
+    get:
+      summary: Retrieve feature activation state
+      operationId: getFeatureState
+      security:
+        - ServiceAuth: []
+      parameters:
+        - name: featureId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: environment
+          in: query
+            schema:
+              type: string
+      responses:
+        '200':
+          description: Feature state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeatureState'
+  /events:
+    post:
+      summary: Publish a platform event
+      operationId: publishEvent
+      security:
+        - ServiceAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlatformEvent'
+      responses:
+        '202':
+          description: Event accepted
+        '400':
+          $ref: '#/components/responses/Error'
+  /subscriptions:
+    post:
+      summary: Register an event subscription
+      operationId: registerSubscription
+      security:
+        - ServiceAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EventSubscription'
+      responses:
+        '201':
+          description: Subscription created
+        '400':
+          $ref: '#/components/responses/Error'
+  /workflows:
+    post:
+      summary: Register a workflow definition
+      operationId: registerWorkflow
+      security:
+        - ServiceAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkflowDefinition'
+      responses:
+        '201':
+          description: Workflow registered
+        '400':
+          $ref: '#/components/responses/Error'
+  /workflows/{workflowId}/status:
+    get:
+      summary: Retrieve workflow status
+      operationId: getWorkflowStatus
+      security:
+        - ServiceAuth: []
+      parameters:
+        - name: workflowId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Workflow status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkflowStatus'
+        '404':
+          $ref: '#/components/responses/Error'
+  /environments/{environmentId}:
+    get:
+      summary: Look up an environment
+      operationId: getEnvironment
+      security:
+        - ServiceAuth: []
+      parameters:
+        - name: environmentId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Environment definition
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EnvironmentDefinition'
+        '404':
+          $ref: '#/components/responses/Error'
+  /health:
+    post:
+      summary: Report service health
+      operationId: reportHealth
+      security:
+        - ServiceAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HealthReport'
+      responses:
+        '200':
+          description: Health recorded
+        '400':
+          $ref: '#/components/responses/Error'
+  /emergency:
+    post:
+      summary: Request an emergency control action
+      operationId: requestEmergencyControl
+      security:
+        - OperatorAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmergencyControlRequest'
+      responses:
+        '200':
+          description: Emergency control executed
+        '400':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+components:
+  securitySchemes:
+    ServiceAuth:
+      type: http
+      scheme: bearer
+      format: jwt
+      description: Service identity token
+    OperatorAuth:
+      type: http
+      scheme: bearer
+      format: jwt
+      description: Operator identity token
+  parameters:
+    ServiceId:
+      name: serviceId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    ConfigKey:
+      name: key
+      in: path
+      required: true
+      schema:
+        type: string
+  schemas:
+    ServiceRegistrationRequest:
+      type: object
+      required: [serviceName, serviceType, owningDivision, responsibleModule, version, environment, serviceIdentity, supportedInterfaces]
+      properties:
+        serviceName:
+          type: string
+        serviceType:
+          type: string
+        description:
+          type: string
+        owningDivision:
+          type: string
+        responsibleModule:
+          type: string
+        version:
+          type: string
+        environment:
+          type: string
+        serviceIdentity:
+          type: string
+        supportedInterfaces:
+          type: array
+          items:
+            type: string
+        registeredCapabilities:
+          type: array
+          items:
+            type: string
+        dependencies:
+          type: array
+          items:
+            type: string
+    ServiceRecord:
+      allOf:
+        - $ref: '#/components/schemas/ServiceRegistrationRequest'
+        - type: object
+          properties:
+            serviceId:
+              type: string
+              format: uuid
+            operationalStatus:
+              type: string
+            registrationTimestamp:
+              type: string
+              format: date-time
+            lastHeartbeat:
+              type: string
+              format: date-time
+            metadataVersion:
+              type: integer
+            lifecycleState:
+              type: string
+    ServiceStatusUpdate:
+      type: object
+      required: [operationalStatus, lifecycleState]
+      properties:
+        operationalStatus:
+          type: string
+        lifecycleState:
+          type: string
+    CapabilityRegistrationRequest:
+      type: object
+      required: [capabilityName, environment]
+      properties:
+        capabilityName:
+          type: string
+        description:
+          type: string
+        environment:
+          type: string
+        dependencies:
+          type: array
+          items:
+            type: string
+    ConfigurationValue:
+      type: object
+      properties:
+        key:
+          type: string
+        value:
+          type: string
+        category:
+          type: string
+        environment:
+          type: string
+        version:
+          type: string
+    ConfigurationUpdate:
+      type: object
+      required: [value]
+      properties:
+        value:
+          type: string
+    FeatureState:
+      type: object
+      properties:
+        featureId:
+          type: string
+        environment:
+          type: string
+        active:
+          type: boolean
+    PlatformEvent:
+      type: object
+      required: [eventName, schemaVersion, producerIdentity, timestamp, environment, payload]
+      properties:
+        eventId:
+          type: string
+        eventName:
+          type: string
+        schemaVersion:
+          type: string
+        producerIdentity:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        correlationId:
+          type: string
+        causationId:
+          type: string
+        environment:
+          type: string
+        payloadClassification:
+          type: string
+        payload:
+          type: object
+    EventSubscription:
+      type: object
+      required: [eventName, consumerIdentity, environment]
+      properties:
+        eventName:
+          type: string
+        consumerIdentity:
+          type: string
+        environment:
+          type: string
+    WorkflowDefinition:
+      type: object
+      required: [workflowName, environment]
+      properties:
+        workflowName:
+          type: string
+        version:
+          type: string
+        environment:
+          type: string
+    WorkflowStatus:
+      type: object
+      properties:
+        workflowId:
+          type: string
+        state:
+          type: string
+    EnvironmentDefinition:
+      type: object
+      properties:
+        environmentId:
+          type: string
+        name:
+          type: string
+        dataClassification:
+          type: string
+    HealthReport:
+      type: object
+      required: [serviceId, liveness, readiness, operationalStatus, version]
+      properties:
+        serviceId:
+          type: string
+          format: uuid
+        liveness:
+          type: string
+        readiness:
+          type: string
+        dependencyHealth:
+          type: string
+        operationalStatus:
+          type: string
+        version:
+          type: string
+        lastSuccessfulHealthCheck:
+          type: string
+          format: date-time
+        errorClassification:
+          type: string
+    EmergencyControlRequest:
+      type: object
+      required: [target, reason, scope]
+      properties:
+        target:
+          type: string
+        reason:
+          type: string
+        scope:
+          type: string
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            details:
+              type: object
